@@ -1,0 +1,27 @@
+---
+layout: default
+title: Blog
+---
+<header style="text-align:center;margin-bottom:32px;">
+  <p style="font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;">Daily Statistics & Insights</p>
+  <h1 style="font-size:clamp(32px,6vw,48px);margin:0;">Ranbir's <em>Blog.</em></h1>
+  <p style="color:var(--muted);font-size:15px;max-width:500px;margin:10px auto 0;">Rozana ke interesting numbers, AI facts aur useful study notes, aasaan bhasha me.</p>
+</header>
+
+<div style="display:grid;gap:16px;">
+  {% for post in site.posts %}
+  <a href="{{ post.url | relative_url }}" style="display:block;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;text-decoration:none;color:inherit;box-shadow:0 8px 24px rgba(29,26,46,.04);transition:transform .2s;">
+    <span style="display:inline-block;font-size:12px;font-weight:600;background:var(--butter);color:var(--ink);padding:4px 12px;border-radius:99px;margin-bottom:10px;">
+      {{ post.date | date: "%d %B %Y" }}
+    </span>
+    <h2 style="font-size:clamp(22px,4vw,28px);margin:0 0 8px;">{{ post.title }}</h2>
+    {% if post.excerpt %}
+    <p style="margin:0;color:var(--muted);font-size:15px;">{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
+    {% endif %}
+  </a>
+  {% else %}
+  <div style="text-align:center;padding:40px 20px;background:#fff;border-radius:20px;border:1px dashed var(--line);color:var(--muted);">
+    Abhi koi blog post publish nahi hua hai. Jald hi pehla post aayega!
+  </div>
+  {% endfor %}
+</div>
