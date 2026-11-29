@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff6ee" />
+  <title>Library — Notes, Tools, PDF & MP3 | Ranbir Kumar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff6ee;
+      --ink: #1d1a2e;
+      --muted: #6b6679;
+      --peach: #ffd9c2;
+      --butter: #fff0b5;
+      --mint: #cdeedd;
+      --coral: #ff6a3d;
+      --card: #ffffff;
+      --line: rgba(29, 26, 46, .12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .wrap { width: min(100%, 1040px); margin: 0 auto; padding: 0 20px; }
+
+    /* Top Nav matching Home Page */
+    nav.top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(255, 246, 238, .88);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav.top-nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .logo {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 600;
+      font-size: 20px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .logo b { color: var(--coral); }
+    .links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .links a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .links a:hover, .links a.active-link { color: var(--ink); font-weight: 600; }
+    @media(max-width:420px){ .links { gap: 12px; font-size: 13px; } }
+
+    /* Page Header */
+    .page-header {
+      padding: 36px 20px 24px;
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+    }
+    .page-header h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.1;
+    }
+    .page-header h1 em { font-style: italic; color: var(--coral); }
+    .page-header p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 500px;
+      margin: 10px auto 0;
+    }
+
+    /* Filter Tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 56px;
+      z-index: 20;
+      background: rgba(255, 246, 238, .92);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      max-width: 640px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 5px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 16px rgba(29, 26, 46, .04);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border: none;
+      background: none;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Content Container */
+    .container {
+      width: min(100%, 840px);
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(29, 26, 46, .04);
+      border: 1px solid var(--line);
+      transition: transform .2s;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-title {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+    .note-text {
+      white-space: pre-wrap;
+      font-size: 15px;
+      color: #3d3950;
+      background: var(--bg);
+      padding: 14px 16px;
+      border-radius: 14px;
+      border-left: 4px solid var(--coral);
+      word-break: break-word;
+    }
+    .note-text a {
+      color: var(--coral);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: var(--peach);
+      color: var(--ink);
+    }
+    audio {
+      width: 100%;
+      margin-top: 8px;
+      height: 42px;
+      border-radius: 99px;
+    }
+    .status-msg {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 15px;
+      background: #fff;
+      border-radius: 20px;
+      border: 1px dashed var(--line);
+    }
+
+    /* Fullscreen Tool Viewer */
+    #toolViewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      z-index: 100;
+      flex-direction: column;
+    }
+    #toolViewerHeader {
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #toolFrame {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #b9b4cc;
+      text-align: center;
+      font-size: 13px;
+      padding: 24px 20px;
+    }
+    footer b {
+      font-family: Fraunces, Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      color: #fff;
+      font-size: 18px;
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="wrap">
+      <a class="logo" href="/">Ranbir<b>.</b></a>
+      <div class="links">
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/library/" class="active-link">Library</a>
+        <a href="/#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="eyebrow">Study & AI Resources</div>
+    <h1>Ranbir's <em>Library.</em></h1>
+    <p>Saare useful notes, interactive tools, PDFs aur audio lessons ek hi jagah.</p>
+  </header>
+
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('notes', this)">Notes</button>
+      <button class="tab-btn" onclick="switchTab('tools', this)">Tools</button>
+      <button class="tab-btn" onclick="switchTab('pdfs', this)">PDF</button>
+      <button class="tab-btn" onclick="switchTab('mp3s', this)">MP3</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="notes" class="section active"><div class="status-msg">लोड हो रहा है...</div></div>
+    <div id="tools" class="section"><div class="status-msg">लोड हो रहा है...</div></div>
+    <div id="pdfs" class="section"><div class="status-msg">लोड हो रहा है...</div></div>
+    <div id="mp3s" class="section"><div class="status-msg">लोड हो रहा है...</div></div>
+  </div>
+
+  <div id="toolViewer">
+    <div id="toolViewerHeader">
+      <span id="toolViewerTitle" style="font-weight:600;font-size:15px;">Tool</span>
+      <button class="btn btn-secondary" onclick="closeTool()">✕ बंद करें</button>
+    </div>
+    <iframe id="toolFrame"></iframe>
+  </div>
+
+  <footer>
+    <b>Seekho, banao, aage badho.</b>
+    © <span id="y"></span> Ranbir Kumar
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    const USERNAME = "ranbirx";
+    const REPO = "Blog";
+    const FOLDER = "files";
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function cleanName(filename) {
+      return filename.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ");
+    }
+
+    function linkifyText(text) {
+      const escaped = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return escaped.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+    }
+
+    async function openTool(url, title) {
+      document.getElementById('toolViewerTitle').textContent = title;
+      document.getElementById('toolViewer').style.display = 'flex';
+      const frame = document.getElementById('toolFrame');
+      frame.srcdoc = "<p style='font-family:sans-serif;padding:20px;'>लोड हो रहा है...</p>";
+      try {
+        const res = await fetch(url);
+        const html = await res.text();
+        frame.srcdoc = html;
+      } catch (e) {
+        frame.srcdoc = "<p style='font-family:sans-serif;padding:20px;color:#ff6a3d;'>टूल लोड करने में समस्या आई।</p>";
+      }
+    }
+
+    function closeTool() {
+      document.getElementById('toolViewer').style.display = 'none';
+      document.getElementById('toolFrame').srcdoc = "";
+    }
+
+    async function loadFiles() {
+      const apiUrl = `https://api.github.com/repos/${USERNAME}/${REPO}/contents/${FOLDER}`;
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error("फ़ोल्डर नहीं मिला");
+        const items = await res.json();
+
+        const notesEl = document.getElementById('notes');
+        const toolsEl = document.getElementById('tools');
+        const pdfsEl  = document.getElementById('pdfs');
+        const mp3sEl  = document.getElementById('mp3s');
+
+        notesEl.innerHTML = "";
+        toolsEl.innerHTML = "";
+        pdfsEl.innerHTML  = "";
+        mp3sEl.innerHTML  = "";
+
+        let count = { notes: 0, tools: 0, pdfs: 0, mp3s: 0 };
+
+        for (const item of items) {
+          if (item.type !== "file") continue;
+          const name = item.name;
+          const lower = name.toLowerCase();
+          const title = cleanName(name);
+          const rawUrl = item.download_url;
+
+          if (lower.endsWith(".txt")) {
+            count.notes++;
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `<div class="card-title">${title}</div><div class="note-text">नोट लोड हो रहा है...</div>`;
+            notesEl.appendChild(card);
+
+            fetch(rawUrl).then(r => r.text()).then(txt => {
+              card.querySelector(".note-text").innerHTML = linkifyText(txt);
+            });
+          } 
+          else if (lower.endsWith(".html") || lower.endsWith(".htm")) {
+            count.tools++;
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+              <div class="card-title">${title}</div>
+              <div class="btn-row">
+                <button class="btn btn-primary" onclick="openTool('${rawUrl}', '${title.replace(/'/g, "\\'")}')">▶ टूल खोलें</button>
+              </div>`;
+            toolsEl.appendChild(card);
+          } 
+          else if (lower.endsWith(".pdf")) {
+            count.pdfs++;
+            const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(rawUrl)}`;
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+              <div class="card-title">${title}</div>
+              <div class="btn-row">
+                <a class="btn btn-primary" href="${viewerUrl}" target="_blank">📄 PDF पढ़ें</a>
+                <a class="btn btn-secondary" href="${rawUrl}" download>⬇ डाउनलोड</a>
+              </div>`;
+            pdfsEl.appendChild(card);
+          } 
+          else if (lower.endsWith(".mp3") || lower.endsWith(".m4a") || lower.endsWith(".wav")) {
+            count.mp3s++;
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+              <div class="card-title">🎵 ${title}</div>
+              <audio controls preload="none" src="${rawUrl}"></audio>
+              <div class="btn-row">
+                <a class="btn btn-secondary" href="${rawUrl}" download>⬇ MP3 डाउनलोड</a>
+              </div>`;
+            mp3sEl.appendChild(card);
+          }
+        }
+
+        if (!count.notes) notesEl.innerHTML = '<div class="status-msg">अभी कोई नोट उपलब्ध नहीं है।</div>';
+        if (!count.tools) toolsEl.innerHTML = '<div class="status-msg">अभी कोई HTML टूल उपलब्ध नहीं है।</div>';
+        if (!count.pdfs)  pdfsEl.innerHTML  = '<div class="status-msg">अभी कोई PDF उपलब्ध नहीं है।</div>';
+        if (!count.mp3s)  mp3sEl.innerHTML  = '<div class="status-msg">अभी कोई MP3 उपलब्ध नहीं है।</div>';
+
+      } catch (err) {
+        document.querySelectorAll('.section').forEach(s => {
+          s.innerHTML = '<div class="status-msg">फ़ाइलें लोड नहीं हो सकीं। कृपया सुनिश्चित करें कि <b>ranbirx/Blog</b> रिपॉज़िटरी में <b>files</b> फ़ोल्डर बना हुआ है।</div>';
+        });
+      }
+    }
+
+    loadFiles();
+  </script>
+</body>
+</html>
