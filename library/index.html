@@ -271,7 +271,10 @@
   </style>
 </head>
 <body>
-
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest('a[href$=".html"]');if(a&&!a.href.endsWith('library/index.html')){a.target='_blank';a.rel='noopener';}});
+</script>
+  
   <nav class="top-nav">
     <div class="wrap">
       <a class="logo" href="../">Ranbir<b>.</b></a>
