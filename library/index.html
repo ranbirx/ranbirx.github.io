@@ -351,6 +351,8 @@ window.openTool = function(url) { var fileName = url.split('/').pop(); window.op
     }
 
     async function openTool(url, title) {
+      var fileName = url.split('/').pop(); window.open('../files/' + fileName, '_blank', 'noopener'); return;
+      
       document.getElementById('toolViewerTitle').textContent = title;
       document.getElementById('toolViewer').style.display = 'flex';
       const frame = document.getElementById('toolFrame');
