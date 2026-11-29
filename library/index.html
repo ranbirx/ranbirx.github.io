@@ -325,8 +325,8 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href$=".
 
   <script>
     document.getElementById('y').textContent = new Date().getFullYear();
-window.openTool = function(url) { window.open(url, '_blank', 'noopener'); };
-    
+window.openTool = function(url) { var fileName = url.split('/').pop(); window.open('../files/' + fileName, '_blank', 'noopener'); };
+
     const USERNAME = "ranbirx";
     const REPO = "Blog";
     const FOLDER = "files";
