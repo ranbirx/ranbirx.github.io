@@ -24,10 +24,10 @@ nav{position:sticky;top:0;z-index:20;background:rgba(255,246,238,.88);-webkit-ba
 nav .wrap{width:min(100%,1040px);display:flex;align-items:center;justify-content:space-between;height:56px}
 .logo{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;text-decoration:none!important;color:var(--ink)}
 .logo b{color:var(--coral)}
-.links{display:flex;gap:16px;align-items:center;font-size:14px;font-weight:500}
+.links{display:flex;gap:18px;align-items:center;font-size:14px;font-weight:500}
 .links a{text-decoration:none!important;color:var(--muted);transition:color .2s}
 .links a:hover{color:var(--ink)}
-.pill{background:var(--ink);color:#fff!important;padding:7px 14px;border-radius:99px}
+@media(max-width:420px){.links{gap:12px;font-size:13px}}
 
 /* Main Content */
 main{flex:1;padding:36px 0 56px}
@@ -47,10 +47,10 @@ footer b{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;co
 <nav><div class="wrap">
   <a class="logo" href="/">Ranbir<b>.</b></a>
   <div class="links">
-    <a href="/">Home</a>
+    <a href="/#about">About</a>
     <a href="/blog/">Blog</a>
     <a href="/library/">Library</a>
-    <a class="pill" href="/#contact">Contact</a>
+    <a href="/#contact">Contact</a>
   </div>
 </div></nav>
 
