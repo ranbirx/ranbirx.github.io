@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6ee">
+<title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6ee;--ink:#1d1a2e;--muted:#6b6679;--peach:#ffd9c2;--butter:#fff0b5;--mint:#cdeedd;--coral:#ff6a3d;--card:#fff;--line:rgba(29,26,46,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
+em{font-style:italic;color:var(--coral)}
+a{color:var(--coral);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(100%,860px);margin:0 auto;padding:0 20px}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,246,238,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{width:min(100%,1040px);display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;text-decoration:none!important;color:var(--ink)}
+.logo b{color:var(--coral)}
+.links{display:flex;gap:16px;align-items:center;font-size:14px;font-weight:500}
+.links a{text-decoration:none!important;color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--ink)}
+.pill{background:var(--ink);color:#fff!important;padding:7px 14px;border-radius:99px}
+
+/* Main Content */
+main{flex:1;padding:36px 0 56px}
+table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);font-size:15px}
+th,td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--peach);font-weight:600;color:var(--ink)}
+tr:last-child td{border-bottom:none}
+blockquote{margin:20px 0;padding:14px 18px;background:#fff;border-left:4px solid var(--coral);border-radius:12px;color:var(--muted)}
+code{background:#fff;padding:2px 6px;border-radius:6px;border:1px solid var(--line);font-size:14px}
+
+/* Footer */
+footer{background:var(--ink);color:#b9b4cc;text-align:center;font-size:13px;padding:24px 20px}
+footer b{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;color:#fff;font-size:18px;display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/">Ranbir<b>.</b></a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="/library/">Library</a>
+    <a class="pill" href="/#contact">Contact</a>
+  </div>
+</div></nav>
+
+<main><div class="wrap">
+  {{ content }}
+</div></main>
+
+<footer><b>Seekho, banao, aage badho.</b>© <span id="y"></span> Ranbir Kumar</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
