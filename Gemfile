@@ -1,2 +1,5 @@
 source "https://rubygems.org"
-gem "jekyll"
+gem "jekyll", "~> 4.3.0"
+gem "webrick"
+gem "csv"
+gem "base64"
