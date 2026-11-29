@@ -4,3 +4,4 @@ baseurl: ""
 url: "https://ranbirx.github.io"
 plugins:
   - jekyll-feed
+# rebuild
