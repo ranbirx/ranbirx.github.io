@@ -1,6 +1,6 @@
 title: Ranbir Kumar
 description: AI tools, study tips aur daily statistics, aasaan bhasha me.
-baseurl: "/Blog"
+baseurl: ""
 url: "https://ranbirx.github.io"
 plugins:
   - jekyll-feed
