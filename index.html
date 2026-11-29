@@ -231,7 +231,7 @@ if(nextVideo)nextVideo.addEventListener('click',function(){showVideoSlide(videoI
 videoDots.forEach(function(dot,i){dot.addEventListener('click',function(){showVideoSlide(i);restartVideoAutoplay()})});
 var videoAutoTimer=null;
 function stopVideoAutoplay(){if(videoAutoTimer){clearInterval(videoAutoTimer);videoAutoTimer=null}}
-function startVideoAutoplay(){stopVideoAutoplay();videoAutoTimer=setInterval(function(){showVideoSlide(videoIndex+1)},4500)}
+function startVideoAutoplay(){stopVideoAutoplay()}
 function restartVideoAutoplay(){startVideoAutoplay()}
 if(videoSlider){
   var pointerStartX=0,pointerStartY=0,pointerActive=false;
