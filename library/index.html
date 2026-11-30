@@ -346,3 +346,223 @@
       <div class="field">
         <label>Photos chunein (Multiple select kar sakte hain)</label>
         <input type="file" id="pdfImages" accept="image/*" multiple onchange="previewPdfImages()" />
+      </div>
+
+      <div id="pdfThumbs" class="thumb-grid"></div>
+
+      <div class="field" style="margin-top:14px;">
+        <label>PDF File ka Naam</label>
+        <input type="text" id="pdfName" value="My-Study-Notes" placeholder="File name likhein" />
+      </div>
+
+      <button class="btn" onclick="createPDF()">📄 HD PDF Banayein & Download Karein</button>
+    </div>
+
+    <!-- TOOL 3: AI PROMPT GENERATOR -->
+    <div id="prompt" class="card">
+      <h2>AI Study Prompt Generator</h2>
+      <p class="desc">Topic likhein aur ChatGPT / Gemini ke liye best prompt ek click mein banayein.</p>
+
+      <div class="field">
+        <label>Aapka Topic ya Subject kya hai?</label>
+        <input type="text" id="topicInput" placeholder="Jaise: Mughal Empire, Photosynthesis, Python Loops..." />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Aapko kya chahiye?</label>
+          <select id="promptType">
+            <option value="notes">Short Revision Notes</option>
+            <option value="mcq">10 Practice MCQs (Answer ke saath)</option>
+            <option value="simple">Bilkul Aasaan Bhasha mein Samjhayein</option>
+            <option value="plan">7-Day Study Plan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Language</label>
+          <select id="promptLang">
+            <option value="Hinglish (Hindi + English mix)">Hinglish</option>
+            <option value="Simple Hindi">Hindi</option>
+            <option value="Simple English">English</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn" onclick="generatePrompt()">✨ Prompt Generate Karein</button>
+
+      <div id="promptResult" class="prompt-out"></div>
+      <button id="copyPromptBtn" class="btn btn-secondary" style="display:none;" onclick="copyPrompt()">📋 Prompt Copy Karein</button>
+    </div>
+  </div>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(id).classList.add('active');
+    }
+
+    // --- TOOL 1: HIGH-QUALITY SMART RESIZER ---
+    function setPreset(kb, w, h) {
+      document.getElementById('targetKB').value = kb;
+      document.getElementById('targetW').value = w || '';
+      document.getElementById('targetH').value = h || '';
+    }
+
+    function renderCanvas(img, w, h, format, quality) {
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      return canvas.toDataURL(format, quality);
+    }
+
+    function getBytes(dataUrl) {
+      return Math.round((dataUrl.length - 22) * 3 / 4);
+    }
+
+    function resizeImage() {
+      const file = document.getElementById('imgInput').files[0];
+      if (!file) { alert("Pehle koi photo ya signature chunein!"); return; }
+
+      const targetBytes = (parseInt(document.getElementById('targetKB').value) || 50) * 1024;
+      const customW = parseInt(document.getElementById('targetW').value);
+      const customH = parseInt(document.getElementById('targetH').value);
+      const format = document.getElementById('imgFormat').value;
+      const minFloorQ = (parseInt(document.getElementById('minQuality').value) || 85) / 100;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          let w = customW || img.width;
+          let h = customH || img.height;
+
+          if (!customW && !customH) {
+            let scale = 1.0;
+            let testUrl = renderCanvas(img, w, h, format, minFloorQ);
+            while (getBytes(testUrl) > targetBytes && w > 240) {
+              scale *= 0.85;
+              w = Math.round(img.width * scale);
+              h = Math.round(img.height * scale);
+              testUrl = renderCanvas(img, w, h, format, minFloorQ);
+            }
+          }
+
+          let lowQ = customW || customH ? 0.55 : minFloorQ;
+          let highQ = 0.98;
+          let bestDataUrl = renderCanvas(img, w, h, format, lowQ);
+
+          for (let i = 0; i < 7; i++) {
+            let midQ = (lowQ + highQ) / 2;
+            let dataUrl = renderCanvas(img, w, h, format, midQ);
+            if (getBytes(dataUrl) <= targetBytes) {
+              bestDataUrl = dataUrl;
+              lowQ = midQ;
+            } else {
+              highQ = midQ;
+            }
+          }
+
+          const finalKB = (getBytes(bestDataUrl) / 1024).toFixed(1);
+          document.getElementById('sizeInfo').textContent = `Size: ${finalKB} KB • ${w}×${h} px (Sharp Quality)`;
+          document.getElementById('outputImg').src = bestDataUrl;
+
+          const dlBtn = document.getElementById('downloadImgBtn');
+          dlBtn.href = bestDataUrl;
+          dlBtn.download = format === 'image/webp' ? 'sharp-photo.webp' : 'sharp-photo.jpg';
+          document.getElementById('resizePreview').style.display = 'block';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // --- TOOL 2: HD IMAGE TO PDF ---
+    function previewPdfImages() {
+      const files = document.getElementById('pdfImages').files;
+      const grid = document.getElementById('pdfThumbs');
+      grid.innerHTML = "";
+      Array.from(files).forEach(file => {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        grid.appendChild(img);
+      });
+    }
+
+    async function createPDF() {
+      const files = document.getElementById('pdfImages').files;
+      if (!files.length) { alert("Kam se kam 1 photo chunein!"); return; }
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+
+      for (let i = 0; i < files.length; i++) {
+        const dataUrl = await new Promise(res => {
+          const r = new FileReader();
+          r.onload = e => res(e.target.result);
+          r.readAsDataURL(files[i]);
+        });
+
+        const img = await new Promise(res => {
+          const im = new Image();
+          im.onload = () => res(im);
+          im.src = dataUrl;
+        });
+
+        if (i > 0) pdf.addPage();
+        const ratio = Math.min((pageW - 16) / img.width, (pageH - 16) / img.height);
+        const w = img.width * ratio;
+        const h = img.height * ratio;
+        const x = (pageW - w) / 2;
+        const y = (pageH - h) / 2;
+        pdf.addImage(dataUrl, 'JPEG', x, y, w, h, undefined, 'FAST');
+      }
+
+      const fileName = (document.getElementById('pdfName').value.trim() || "Study-Notes") + ".pdf";
+      pdf.save(fileName);
+    }
+
+    // --- TOOL 3: AI PROMPT GENERATOR ---
+    function generatePrompt() {
+      const topic = document.getElementById('topicInput').value.trim();
+      if (!topic) { alert("Pehle koi topic likhein!"); return; }
+
+      const type = document.getElementById('promptType').value;
+      const lang = document.getElementById('promptLang').value;
+      let promptText = "";
+
+      if (type === "notes") {
+        promptText = `Mujhe "${topic}" par exam-oriented short revision notes bana kar do. Language ${lang} rakho. Important points ko bullet points mein likho, key dates/formulas ko bold karo, aur aakhir mein 3 quick memory tricks bhi do.`;
+      } else if (type === "mcq") {
+        promptText = `"${topic}" par competitive exam level ke 10 important Multiple Choice Questions (MCQs) banao. Language ${lang} rakho. Har sawal ke 4 options do aur sabhi sawalon ke baad unke sahi jawab aur short explanation bhi likho.`;
+      } else if (type === "simple") {
+        promptText = `Mujhe "${topic}" ko bilkul aasaan bhasha (${lang}) mein samjhao jaise kisi beginner ko samjhate hain. Real-life examples ka use karo aur mushkil shabdon se bacho.`;
+      } else {
+        promptText = `Mujhe "${topic}" ko 7 din mein complete karne ke liye ek practical daily study plan bana kar do. Language ${lang} rakho, aur har din ke liye revision aur practice ka time bhi shamil karo.`;
+      }
+
+      const out = document.getElementById('promptResult');
+      out.textContent = promptText;
+      out.style.display = 'block';
+      document.getElementById('copyPromptBtn').style.display = 'inline-flex';
+    }
+
+    function copyPrompt() {
+      const text = document.getElementById('promptResult').textContent;
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById('copyPromptBtn');
+      btn.textContent = "✅ Copy Ho Gaya!";
+      setTimeout(() => { btn.textContent = "📋 Prompt Copy Karein"; }, 2000);
+    }
+  </script>
+</body>
+</html>
