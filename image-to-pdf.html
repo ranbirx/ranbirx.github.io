@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff6ee" />
+  <title>Free Image to PDF Converter Online (Offline-Ready) | Ranbir's Study Hub</title>
+  <meta name="description" content="Convert multiple JPG/PNG photos or handwritten study notes into a single A4 PDF file instantly inside your browser without uploading." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff6ee;
+      --ink: #1d1a2e;
+      --muted: #6b6679;
+      --peach: #ffd9c2;
+      --mint: #cdeedd;
+      --coral: #ff6a3d;
+      --card: #ffffff;
+      --line: rgba(29, 26, 46, .12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .wrap { width: min(100%, 1040px); margin: 0 auto; padding: 0 20px; }
+
+    nav.top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 246, 238, .94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav.top-nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .logo {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 600;
+      font-size: 21px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .logo b { color: var(--coral); }
+    .links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .links a {
+      text-decoration: none;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .links a:hover, .links a.active { color: var(--ink); }
+    @media(max-width:440px){
+      .links { gap: 10px; font-size: 12.5px; }
+      .logo { font-size: 19px; }
+    }
+
+    .container {
+      width: min(100%, 720px);
+      margin: 28px auto 40px;
+      padding: 0 20px;
+      flex: 1;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(29, 26, 46, .04);
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(26px, 5vw, 36px);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    h1 em { color: var(--coral); font-style: italic; }
+    p.desc { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    input[type="file"], input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .thumb-grid img {
+      width: 100%;
+      height: 85px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 99px;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      text-decoration: none;
+    }
+    .btn-coral { background: var(--coral); }
+    .preview-box {
+      margin-top: 18px;
+      padding: 16px;
+      background: var(--bg);
+      border-radius: 14px;
+      text-align: center;
+      display: none;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--mint);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .seo-guide {
+      margin-top: 22px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .seo-guide h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 20px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .social-strip {
+      width: 100%;
+      padding: 14px 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .social-strip a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .social-strip svg { width: 18px; height: 18px; fill: currentColor; }
+
+    footer {
+      background: var(--ink);
+      color: #b9b4cc;
+      text-align: center;
+      font-size: 13px;
+      padding: 32px 20px;
+      margin-top: auto;
+    }
+    footer b {
+      font-family: Fraunces, Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      color: #fff;
+      font-size: 20px;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+    .footer-links a { color: #ffd9c2; font-size: 13px; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="wrap">
+      <a class="logo" href="../">Ranbir<b>.</b></a>
+      <div class="links">
+        <a href="../exam-test/">Exam Test</a>
+        <a href="../study-material/">Study Material</a>
+        <a href="./" class="active">Tools</a>
+        <a href="../blog/">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h1>Image to <em>PDF Converter.</em></h1>
+      <p class="desc">Notes ya documents ki photos ko bina internet upload ke turant ek A4 PDF file banayein.</p>
+
+      <div class="field">
+        <label>Photos chunein (Multiple select kar sakte hain)</label>
+        <input type="file" id="pdfImages" accept="image/*" multiple onchange="previewPdfImages()" />
+      </div>
+
+      <div id="pdfThumbs" class="thumb-grid"></div>
+
+      <div class="field" style="margin-top:14px;">
+        <label>PDF File ka Naam</label>
+        <input type="text" id="pdfName" value="My-Study-Notes" placeholder="File name likhein" />
+      </div>
+
+      <button type="button" class="btn" id="pdfBtn" onclick="createPDF()">📄 PDF Banayein & Download Karein</button>
+
+      <div id="pdfReadyBox" class="preview-box">
+        <div class="badge" id="pdfStatus">✅ PDF Taiyar Hai!</div><br>
+        <a id="downloadPdfLink" class="btn btn-coral" download="My-Study-Notes.pdf">⬇ PDF Download Karein</a>
+      </div>
+    </div>
+
+    <div class="seo-guide">
+      <h2>Safe & Fast Image to PDF Converter</h2>
+      <p>Assignments, handwritten notes ya exam documents ko PDF mein badalne ke liye kisi app ki zaroorat nahi hai. Yeh pure browser-based PDF generator bina internet server par photo bheje aapke mobile mein hi turant A4 size PDF file bana deta hai.</p>
+    </div>
+  </main>
+
+  <div id="socialBar" class="social-strip"></div>
+
+  <footer>
+    <b>Seekho, banao, aage badho.</b>
+    <div class="footer-links">
+      <a href="../about/">About</a>
+      <a href="../privacy-policy/">Privacy Policy</a>
+      <a href="../disclaimer/">Disclaimer</a>
+      <a href="../terms/">Terms of Use</a>
+      <a href="../contact/">Contact</a>
+    </div>
+    <div>© <span id="y"></span> Ranbir Kumar • All Rights Reserved</div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    function previewPdfImages() {
+      const files = document.getElementById('pdfImages').files;
+      const grid = document.getElementById('pdfThumbs');
+      grid.innerHTML = "";
+      document.getElementById('pdfReadyBox').style.display = 'none';
+      Array.from(files).forEach(file => {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        grid.appendChild(img);
+      });
+    }
+
+    async function createPDF() {
+      const files = document.getElementById('pdfImages').files;
+      if (!files.length) { alert("Kam se kam 1 photo chunein!"); return; }
+
+      const btn = document.getElementById('pdfBtn');
+      btn.textContent = "⏳ PDF ban rahi hai...";
+      btn.disabled = true;
+
+      try {
+        const pages = [];
+        for (let i = 0; i < files.length; i++) {
+          const dataUrl = await new Promise((resolve, reject) => {
+            const r = new FileReader();
+            r.onload = e => resolve(e.target.result);
+            r.onerror = reject;
+            r.readAsDataURL(files[i]);
+          });
+
+          const img = await new Promise((resolve, reject) => {
+            const im = new Image();
+            im.onload = () => resolve(im);
+            im.onerror = reject;
+            im.src = dataUrl;
+          });
+
+          const maxDim = 1600;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+          const binaryStr = atob(jpegDataUrl.split(',')[1]);
+          const bytes = new Uint8Array(binaryStr.length);
+          for (let j = 0; j < binaryStr.length; j++) bytes[j] = binaryStr.charCodeAt(j);
+          pages.push({ bytes, w, h });
+        }
+
+        const enc = new TextEncoder();
+        const chunks = [];
+        let offset = 0;
+        const xref = [0];
+
+        function pushStr(str) {
+          const b = enc.encode(str);
+          chunks.push(b);
+          offset += b.length;
+        }
+        function pushBytes(b) {
+          chunks.push(b);
+          offset += b.length;
+        }
+
+        pushStr("%PDF-1.3\n");
+        const pageIds = [];
+        let nextId = 3;
+        for (let i = 0; i < pages.length; i++) {
+          pageIds.push({ pageId: nextId, contentId: nextId + 1, imgId: nextId + 2 });
+          nextId += 3;
+        }
+
+        xref[1] = offset;
+        pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+        xref[2] = offset;
+        const kids = pageIds.map(p => `${p.pageId} 0 R`).join(" ");
+        pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${pages.length} >>\nendobj\n`);
+
+        for (let i = 0; i < pages.length; i++) {
+          const p = pages[i];
+          const ids = pageIds[i];
+          const a4W = 595, a4H = 842, margin = 20;
+          const scale = Math.min((a4W - margin * 2) / p.w, (a4H - margin * 2) / p.h);
+          const drawW = (p.w * scale).toFixed(2);
+          const drawH = (p.h * scale).toFixed(2);
+          const drawX = ((a4W - drawW) / 2).toFixed(2);
+          const drawY = ((a4H - drawH) / 2).toFixed(2);
+
+          xref[ids.pageId] = offset;
+          pushStr(`${ids.pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${a4W} ${a4H}] /Resources << /XObject << /Im0 ${ids.imgId} 0 R >> >> /Contents ${ids.contentId} 0 R >>\nendobj\n`);
+
+          const stream = `q\n${drawW} 0 0 ${drawH} ${drawX} ${drawY} cm\n/Im0 Do\nQ\n`;
+          xref[ids.contentId] = offset;
+          pushStr(`${ids.contentId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`);
+
+          xref[ids.imgId] = offset;
+          pushStr(`${ids.imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >>\nstream\n`);
+          pushBytes(p.bytes);
+          pushStr("\nendstream\nendobj\n");
+        }
+
+        const xrefStart = offset;
+        pushStr(`xref\n0 ${nextId}\n0000000000 65535 f \n`);
+        for (let id = 1; id < nextId; id++) {
+          pushStr(String(xref[id]).padStart(10, '0') + " 00000 n \n");
+        }
+        pushStr(`trailer\n<< /Size ${nextId} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+        const blob = new Blob(chunks, { type: "application/pdf" });
+        const pdfUrl = URL.createObjectURL(blob);
+        const fileName = (document.getElementById('pdfName').value.trim() || "Study-Notes") + ".pdf";
+
+        const dlLink = document.getElementById('downloadPdfLink');
+        dlLink.href = pdfUrl;
+        dlLink.download = fileName;
+        document.getElementById('pdfStatus').textContent = `✅ ${pages.length} Page PDF Taiyar Hai!`;
+        document.getElementById('pdfReadyBox').style.display = 'block';
+        dlLink.click();
+      } catch (err) {
+        alert("PDF banane mein samasya aayi: " + err.message);
+      } finally {
+        btn.textContent = "📄 PDF Banayein & Download Karein";
+        btn.disabled = false;
+      }
+    }
+
+    const ICONS = {
+      youtube: '<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+      telegram: '<svg viewBox="0 0 24 24"><path d="M11.9 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0h-.1zm5.9 8.2-2 9.4c-.1.7-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.7.3l.2-3 5.5-5c.2-.2 0-.3-.4-.1l-6.8 4.3-2.9-.9c-.6-.2-.6-.6.1-.9l11.4-4.4c.5-.2 1 .1.8.9z"/></svg>',
+      instagram: '<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4a3.9 3.9 0 0 1-1.4-.9c-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1M12 0C8.7 0 8.3 0 7 .1 5.7.1 4.8.3 4 .6c-.8.3-1.5.7-2.2 1.4C1.2 2.7.8 3.4.5 4.2.2 5 .1 5.9 0 7.2 0 8.4 0 8.8 0 12s0 3.6.1 4.8c.1 1.3.2 2.2.5 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .5 1.2.1 1.6.1 4.8.1s3.6 0 4.8-.1c1.3-.1 2.2-.2 3-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.5-3 .1-1.2.1-1.6.1-4.8s0-3.6-.1-4.8c-.1-1.3-.2-2.2-.5-3-.3-.8-.7-1.5-1.4-2.2A5.9 5.9 0 0 0 20 .6c-.8-.3-1.7-.5-3-.5C15.6 0 15.2 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>',
+      x: '<svg viewBox="0 0 24 24"><path d="M18.2 2.2h3.3l-7.2 8.2 8.5 11.3h-6.6l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.2 2.2H8l4.7 6.2 5.5-6.2zm-1.2 17.5h1.8L7.1 4.1H5.2l11.8 15.6z"/></svg>',
+      default: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>'
+    };
+    async function loadSocials() {
+      const bar = document.getElementById('socialBar');
+      try {
+        const res = await fetch('../files/social-links.json?t=' + Date.now());
+        if (!res.ok) return;
+        const list = await res.json();
+        bar.innerHTML = list.map(s => `<a href="${s.url}" target="_blank" rel="noopener" title="${s.name}">${ICONS[s.name.toLowerCase().trim()] || ICONS.default}</a>`).join('');
+      } catch (e) {}
+    }
+    loadSocials();
+  </script>
+</body>
+</html>
