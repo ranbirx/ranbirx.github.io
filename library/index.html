@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fff6ee" />
-  <title>Library — Exam Test, Tools, PDF & MP3 | Ranbir Kumar</title>
+  <title>Library — Exam Test, Tools & Study Material | Ranbir Kumar</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,15 +195,15 @@
       background: var(--ink);
       color: #ffffff;
     }
-    .btn-secondary {
-      background: var(--peach);
-      color: var(--ink);
+    .btn-coral {
+      background: var(--coral);
+      color: #ffffff;
     }
-    audio {
-      width: 100%;
-      margin-top: 8px;
-      height: 42px;
-      border-radius: 99px;
+    .affiliate-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 16px;
     }
     .status-msg {
       text-align: center;
@@ -249,22 +249,22 @@
   <header class="page-header">
     <div class="eyebrow">Study & AI Resources</div>
     <h1>Ranbir's <em>Library.</em></h1>
-    <p>Saare useful exam tests, interactive tools, PDFs aur audio lessons ek hi jagah.</p>
+    <p>Saare useful exam tests, smart tools aur recommended study material ek hi jagah.</p>
   </header>
 
   <div class="tabs-wrap">
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('notes', this)">Exam Test</button>
       <button class="tab-btn" onclick="switchTab('tools', this)">Tools</button>
-      <button class="tab-btn" onclick="switchTab('pdfs', this)">PDF</button>
-      <button class="tab-btn" onclick="switchTab('mp3s', this)">MP3</button>
+      <button class="tab-btn" onclick="switchTab('material', this)">Study Material</button>
     </div>
   </div>
 
   <div class="container">
+    <!-- TAB 1: EXAM TEST -->
     <div id="notes" class="section active"><div class="status-msg">लोड हो रहा है...</div></div>
 
-    <!-- TOOLS SECTION: Alag /tools/ page par jaane ka rasta -->
+    <!-- TAB 2: TOOLS -->
     <div id="tools" class="section">
       <div class="card">
         <div class="card-title">Smart Student Tools</div>
@@ -275,8 +275,8 @@
       </div>
     </div>
 
-    <div id="pdfs" class="section"><div class="status-msg">लोड हो रहा है...</div></div>
-    <div id="mp3s" class="section"><div class="status-msg">लोड हो रहा है...</div></div>
+    <!-- TAB 3: STUDY MATERIAL (AFFILIATE LINKS) -->
+    <div id="material" class="section"><div class="status-msg">लोड हो रहा है...</div></div>
   </div>
 
   <footer>
@@ -302,80 +302,69 @@
       return filename.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ");
     }
 
-    async function loadFiles() {
-      const apiUrl = `https://api.github.com/repos/${USERNAME}/${REPO}/contents/${FOLDER}`;
+    async function loadContent() {
+      const notesEl = document.getElementById('notes');
+      const matEl   = document.getElementById('material');
+
+      // 1. Exam Test files load karein
       try {
-        const res = await fetch(apiUrl);
+        const res = await fetch(`https://api.github.com/repos/${USERNAME}/${REPO}/contents/${FOLDER}`);
         if (!res.ok) throw new Error("फ़ोल्डर नहीं मिला");
         const items = await res.json();
 
-        const notesEl = document.getElementById('notes');
-        const pdfsEl  = document.getElementById('pdfs');
-        const mp3sEl  = document.getElementById('mp3s');
-
         notesEl.innerHTML = "";
-        pdfsEl.innerHTML  = "";
-        mp3sEl.innerHTML  = "";
-
-        let count = { notes: 0, pdfs: 0, mp3s: 0 };
+        let testCount = 0;
 
         for (const item of items) {
           if (item.type !== "file") continue;
-          const name = item.name;
-          const lower = name.toLowerCase();
-          const title = cleanName(name);
-          const rawUrl = item.download_url;
-
+          const lower = item.name.toLowerCase();
           if (lower.endsWith(".html") || lower.endsWith(".htm")) {
-            count.notes++;
+            testCount++;
             const card = document.createElement("div");
             card.className = "card";
             card.innerHTML = `
-              <div class="card-title">${title}</div>
+              <div class="card-title">${cleanName(item.name)}</div>
               <div class="btn-row">
-                <a class="btn btn-primary" href="../${FOLDER}/${name}" target="_blank" rel="noopener">▶ टेस्ट शुरू करें</a>
+                <a class="btn btn-primary" href="../${FOLDER}/${item.name}" target="_blank" rel="noopener">▶ टेस्ट शुरू करें</a>
               </div>`;
             notesEl.appendChild(card);
-          } 
-          else if (lower.endsWith(".pdf")) {
-            count.pdfs++;
-            const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(rawUrl)}`;
-            const card = document.createElement("div");
-            card.className = "card";
-            card.innerHTML = `
-              <div class="card-title">${title}</div>
-              <div class="btn-row">
-                <a class="btn btn-primary" href="${viewerUrl}" target="_blank">📄 PDF पढ़ें</a>
-                <a class="btn btn-secondary" href="${rawUrl}" download>⬇ डाउनलोड</a>
-              </div>`;
-            pdfsEl.appendChild(card);
-          } 
-          else if (lower.endsWith(".mp3") || lower.endsWith(".m4a") || lower.endsWith(".wav")) {
-            count.mp3s++;
-            const card = document.createElement("div");
-            card.className = "card";
-            card.innerHTML = `
-              <div class="card-title">🎵 ${title}</div>
-              <audio controls preload="none" src="${rawUrl}"></audio>
-              <div class="btn-row">
-                <a class="btn btn-secondary" href="${rawUrl}" download>⬇ MP3 डाउनलोड</a>
-              </div>`;
-            mp3sEl.appendChild(card);
           }
         }
-
-        if (!count.notes) notesEl.innerHTML = '<div class="status-msg">अभी कोई Exam Test उपलब्ध नहीं है।</div>';
-        if (!count.pdfs)  pdfsEl.innerHTML  = '<div class="status-msg">अभी कोई PDF उपलब्ध नहीं है।</div>';
-        if (!count.mp3s)  mp3sEl.innerHTML  = '<div class="status-msg">अभी कोई MP3 उपलब्ध नहीं है।</div>';
-
+        if (!testCount) notesEl.innerHTML = '<div class="status-msg">अभी कोई Exam Test उपलब्ध नहीं है।</div>';
       } catch (err) {
-        ['notes', 'pdfs', 'mp3s'].forEach(id => {
-          document.getElementById(id).innerHTML = '<div class="status-msg">फ़ाइलें लोड नहीं हो सकीं। कृपया <b>files</b> फ़ोल्डर चेक करें।</div>';
+        notesEl.innerHTML = '<div class="status-msg">Exam Tests लोड नहीं हो सके।</div>';
+      }
+
+      // 2. Study Material (Affiliate Links) load karein
+      try {
+        const matRes = await fetch(`../${FOLDER}/study-material.json?t=` + Date.now());
+        if (!matRes.ok) throw new Error("Not found");
+        const list = await matRes.json();
+
+        matEl.innerHTML = '<p class="affiliate-note">Disclosure: Kuch links affiliate links ho sakte hain, jisse aapko bina kisi extra kharch ke is platform ko support milta hai.</p>';
+        
+        if (!list.length) {
+          matEl.innerHTML += '<div class="status-msg">अभी कोई Study Material उपलब्ध नहीं है।</div>';
+          return;
+        }
+
+        list.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="card-title">${item.title}</div>
+            ${item.desc ? `<p class="card-desc">${item.desc}</p>` : ''}
+            <div class="btn-row">
+              <a class="btn btn-coral" href="${item.link}" target="_blank" rel="nofollow sponsored noopener">${item.button || "🛒 Abhi Dekhein"}</a>
+            </div>`;
+          matEl.appendChild(card);
         });
+      } catch (e) {
+        matEl.innerHTML = '<div class="status-msg">अभी कोई Study Material उपलब्ध नहीं है।</div>';
       }
     }
 
-    loadFiles();
+    loadContent();
   </script>
 </body>
 </html>
