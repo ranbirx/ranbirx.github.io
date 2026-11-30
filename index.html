@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fff6ee" />
   <title>Ranbir's Study Hub — Free Exam Mock Tests, Photo Resizer & AI Tools</title>
-  <meta name="description" content="Free online exam mock tests, SSC/Railway photo & signature resizer (20KB), Image to PDF converter, and AI study prompt generator for students by Ranbir Kumar." />
-  <meta name="keywords" content="free mock test, photo resizer 20kb, signature resizer, image to pdf, AI study prompt, Ranbir Kumar, study hub" />
+  <meta name="description" content="Free online exam mock tests, SSC/Railway photo & signature resizer (20KB), Image to PDF converter, and AI study prompt generator for students." />
+  <meta name="keywords" content="free mock test, photo resizer 20kb, signature resizer, image to pdf, AI study prompt, study hub" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,7 +93,7 @@
 
     /* Hero Brand Section */
     .hero {
-      padding: 48px 20px 36px;
+      padding: 44px 20px 30px;
       text-align: center;
     }
     .eyebrow {
@@ -143,7 +143,7 @@
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: transform .2s, box-shadow .2s;
+      transition: transform .2s;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn-primary { background: var(--ink); color: #fff; }
@@ -151,7 +151,7 @@
     .btn-peach { background: var(--peach); color: var(--ink); }
 
     /* Section Headings */
-    .sec { padding: 28px 0; }
+    .sec { padding: 22px 0; }
     .sec-head {
       display: flex;
       align-items: baseline;
@@ -221,7 +221,6 @@
       border-radius: 22px;
       padding: 26px;
       border: 1px solid var(--line);
-      margin-top: 10px;
     }
     .info-box h3 {
       font-family: Fraunces, Georgia, serif;
@@ -247,60 +246,39 @@
     }
     .info-item b { display: block; margin-bottom: 4px; color: var(--ink); }
 
-    /* Founder Compact Card (Bottom) */
-    .founder-card {
-      background: var(--card);
-      border-radius: 22px;
-      padding: 24px;
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .founder-text { max-width: 620px; }
-    .founder-text h3 {
-      font-family: Fraunces, Georgia, serif;
-      font-size: 22px;
-      margin-bottom: 6px;
-    }
-    .founder-text p { font-size: 14px; color: var(--muted); }
-
-    /* Vertical Floating Social Bar */
-    .social-vertical {
-      position: fixed;
-      right: 14px;
-      bottom: 24px;
-      z-index: 40;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.92);
-      padding: 8px 6px;
-      border-radius: 99px;
-      border: 1px solid var(--line);
-      box-shadow: 0 8px 24px rgba(29, 26, 46, .10);
-      backdrop-filter: blur(8px);
-    }
-    .social-vertical a {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+    /* Social Media Strip right between last card and footer */
+    .social-strip {
+      width: 100%;
+      padding: 18px 20px 22px;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 14px;
+    }
+    .social-strip a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       color: var(--ink);
-      background: var(--bg);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 12px rgba(29, 26, 46, .06);
       text-decoration: none;
       transition: background 0.2s, color 0.2s, transform 0.2s;
     }
-    .social-vertical a:hover {
+    .social-strip a:hover {
       background: var(--coral);
-      color: #fff;
-      transform: scale(1.08);
+      color: #ffffff;
+      transform: translateY(-2px);
     }
-    .social-vertical svg { width: 17px; height: 17px; fill: currentColor; }
+    .social-strip svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
 
     /* Legal / AdSense Modal */
     .modal-bg {
@@ -394,12 +372,12 @@
         <a href="./library/">Exam Tests</a>
         <a href="./tools/">Tools</a>
         <a href="./blog/">Blog</a>
-        <a href="#about">About</a>
+        <a href="javascript:void(0)" onclick="openModal('aboutModal')">About</a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section (Kaam ki cheez sabse upar) -->
+  <!-- Hero Section -->
   <header class="hero">
     <div class="eyebrow">100% Free Student & AI Toolkit</div>
     <h1>Taiyari ko banayein <em>Smart & Fast.</em></h1>
@@ -459,7 +437,7 @@
       </div>
     </section>
 
-    <!-- Latest Tests Preview (Auto-loaded from files folder) -->
+    <!-- Latest Tests Preview -->
     <section class="sec">
       <div class="sec-head">
         <h2>Latest Practice Tests</h2>
@@ -470,8 +448,8 @@
       </div>
     </section>
 
-    <!-- Educational & SEO Value Section (Important for Google AdSense Approval) -->
-    <section class="sec">
+    <!-- Educational & SEO Value Section (Last Card) -->
+    <section class="sec" style="padding-bottom: 8px;">
       <div class="info-box">
         <h3>Ranbir's Study Hub Students ki Madad Kaise Karta Hai?</h3>
         <p>Online exam forms bharte waqt photo/signature ka size adjust karna ho ya exam se pehle quick revision test dena ho—students ko alag-alag websites par bhatakna padta hai. Is platform ka maksad sabhi zaroori academic tools aur study resources ko ek fast, ad-light aur mobile-friendly jagah par free uplabdh karana hai.</p>
@@ -492,52 +470,43 @@
       </div>
     </section>
 
-    <!-- Compact Founder / About Section (Neeche shift kiya gaya) -->
-    <section id="about" class="sec">
-      <div class="founder-card">
-        <div class="founder-text">
-          <h3>Platform ke Baare Mein (About)</h3>
-          <p>Namaste! Main <b>Ranbir Kumar</b> hoon. Maine is digital library aur utility toolkit ko isliye banaya hai taaki students aur self-learners ko free mock tests, document utilities aur smart AI prompts bina kisi rukawat ke mil sakein. Kisi bhi sujhav ya sahayata ke liye aap humse sampark kar sakte hain.</p>
-        </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-peach" onclick="openModal('contactModal')">✉ Contact Us</button>
-          <a class="btn btn-primary" href="./blog/">Read Blog</a>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Vertical Social Media Icons (Right Side Floating) -->
-  <div class="social-vertical" aria-label="Social Media Links">
-    <!-- YouTube -->
-    <a href="https://youtube.com/@ranbirkumar" target="_blank" rel="noopener" title="YouTube">
+  <!-- Social Media Links Bar (Placed directly in the gap above the footer) -->
+  <div class="social-strip" aria-label="Social Media Links">
+    <a href="https://youtube.com/@ranbirkumar" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
       <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
     </a>
-    <!-- Telegram -->
-    <a href="https://t.me/" target="_blank" rel="noopener" title="Telegram">
+    <a href="https://t.me/" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">
       <svg viewBox="0 0 24 24"><path d="M11.9 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0h-.1zm5.9 8.2-2 9.4c-.1.7-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.7.3l.2-3 5.5-5c.2-.2 0-.3-.4-.1l-6.8 4.3-2.9-.9c-.6-.2-.6-.6.1-.9l11.4-4.4c.5-.2 1 .1.8.9z"/></svg>
     </a>
-    <!-- Instagram -->
-    <a href="https://instagram.com/" target="_blank" rel="noopener" title="Instagram">
+    <a href="https://instagram.com/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
       <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4a3.9 3.9 0 0 1-1.4-.9c-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1M12 0C8.7 0 8.3 0 7 .1 5.7.1 4.8.3 4 .6c-.8.3-1.5.7-2.2 1.4C1.2 2.7.8 3.4.5 4.2.2 5 .1 5.9 0 7.2 0 8.4 0 8.8 0 12s0 3.6.1 4.8c.1 1.3.2 2.2.5 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .5 1.2.1 1.6.1 4.8.1s3.6 0 4.8-.1c1.3-.1 2.2-.2 3-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.5-3 .1-1.2.1-1.6.1-4.8s0-3.6-.1-4.8c-.1-1.3-.2-2.2-.5-3-.3-.8-.7-1.5-1.4-2.2A5.9 5.9 0 0 0 20 .6c-.8-.3-1.7-.5-3-.5C15.6 0 15.2 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>
     </a>
-    <!-- X / Twitter -->
-    <a href="https://x.com/" target="_blank" rel="noopener" title="X (Twitter)">
+    <a href="https://x.com/" target="_blank" rel="noopener" title="X (Twitter)" aria-label="X">
       <svg viewBox="0 0 24 24"><path d="M18.2 2.2h3.3l-7.2 8.2 8.5 11.3h-6.6l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.2 2.2H8l4.7 6.2 5.5-6.2zm-1.2 17.5h1.8L7.1 4.1H5.2l11.8 15.6z"/></svg>
     </a>
   </div>
 
-  <!-- AdSense Legal Modals (Privacy Policy, Disclaimer, Terms, Contact) -->
+  <!-- AdSense Legal & Info Modals -->
+  <div id="aboutModal" class="modal-bg" onclick="if(event.target===this)closeModal('aboutModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('aboutModal')">✕ Close</button>
+      <h3>About Ranbir's Study Hub</h3>
+      <p><b>Ranbir's Study Hub</b> is an independent educational resource and utility platform founded by <b>Ranbir Kumar</b>. Our mission is to provide students and self-learners with free, fast, and reliable exam mock tests, document resizing tools, and AI-powered study prompts.</p>
+      <p>All utilities on this platform are built to work smoothly on mobile browsers without requiring paid subscriptions or invasive sign-ups.</p>
+    </div>
+  </div>
+
   <div id="privacyModal" class="modal-bg" onclick="if(event.target===this)closeModal('privacyModal')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('privacyModal')">✕ Close</button>
       <h3>Privacy Policy</h3>
-      <p>At <b>Ranbir's Study Hub</b> (ranbirx.github.io / ranbirkumar.com), the privacy of our visitors is extremely important to us.</p>
+      <p>At <b>Ranbir's Study Hub</b>, the privacy of our visitors is extremely important to us.</p>
       <ul>
         <li><b>Local File Processing:</b> Our Photo Resizer and Image to PDF tools process all images locally inside your browser. No files are uploaded or stored on any external server.</li>
         <li><b>Cookies & Google AdSense:</b> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Users may opt out of personalized advertising by visiting Google Ads Settings.</li>
-        <li><b>Log Files & Analytics:</b> Like standard websites, we may use basic analytics to understand visitor traffic and improve user experience without collecting personally identifiable information.</li>
+        <li><b>Analytics:</b> We may use basic privacy-respecting analytics to understand traffic trends and improve our educational resources.</li>
       </ul>
     </div>
   </div>
@@ -546,7 +515,7 @@
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('disclaimerModal')">✕ Close</button>
       <h3>Disclaimer & Affiliate Disclosure</h3>
-      <p><b>Educational Purpose:</b> All exam mock tests, notes, and AI prompts provided on this website are for educational and practice purposes only. While we strive for accuracy, users should verify official exam notifications and guidelines from respective government/exam portals.</p>
+      <p><b>Educational Purpose:</b> All exam mock tests, notes, and AI prompts provided on this website are for educational and practice purposes only. Users should verify official exam notifications from respective government/exam portals.</p>
       <p><b>Affiliate Disclosure:</b> Some links under the "Study Material" section may be affiliate links (such as Amazon Associates). If you purchase a book or product through these links, we may earn a small commission at zero extra cost to you.</p>
     </div>
   </div>
@@ -563,19 +532,20 @@
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('contactModal')">✕ Close</button>
       <h3>Contact Us</h3>
-      <p>Kisi bhi sawaal, test correction, ya business/affiliate inquiry ke liye aap humein seedha email ya social media ke zariye sampark kar sakte hain:</p>
+      <p>Kisi bhi sawaal, test correction, ya business/affiliate inquiry ke liye aap humein email ya social media ke zariye sampark kar sakte hain:</p>
       <p><b>Email:</b> contact@ranbirkumar.com</p>
       <p><b>Location:</b> Jharkhand, India</p>
     </div>
   </div>
 
-  <!-- Footer with AdSense Mandatory Links -->
+  <!-- Footer -->
   <footer>
     <b>Seekho, banao, aage badho.</b>
     <div class="footer-links">
       <a href="./library/">Library</a>
       <a href="./tools/">Tools</a>
       <a href="./blog/">Blog</a>
+      <button onclick="openModal('aboutModal')">About</button>
       <button onclick="openModal('privacyModal')">Privacy Policy</button>
       <button onclick="openModal('disclaimerModal')">Disclaimer</button>
       <button onclick="openModal('termsModal')">Terms of Use</button>
@@ -594,7 +564,6 @@
       document.getElementById(id).classList.remove('open');
     }
 
-    // Home page par latest 2 Exam Tests auto-load karein
     async function loadHomeTests() {
       const box = document.getElementById('latestTests');
       try {
