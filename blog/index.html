@@ -1,23 +1,26 @@
 ---
 layout: default
-title: Blog
+title: Blog & Study Guides
 ---
-<header style="text-align:center;margin-bottom:32px;">
-  <p style="font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;">Daily Statistics & Insights</p>
-  <h1 style="font-size:clamp(32px,6vw,48px);margin:0;">Ranbir's <em>Blog.</em></h1>
-  <p style="color:var(--muted);font-size:15px;max-width:500px;margin:10px auto 0;">Rozana ke interesting numbers, AI facts aur useful study notes, aasaan bhasha me.</p>
+<header style="text-align:center;margin-bottom:24px;">
+  <p style="font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;">Exam Tips, AI Guides & Insights</p>
+  <h1 style="font-size:clamp(30px,6vw,46px);margin:0;">Ranbir's <em>Blog.</em></h1>
+  <p style="color:var(--muted);font-size:15px;max-width:520px;margin:10px auto 0;">Competitive exams ki strategy, AI study tricks aur zaroori guides, aasaan bhasha mein.</p>
 </header>
 
-<div style="display:grid;gap:16px;">
+<input type="text" id="blogSearch" placeholder="🔍 Blog post search karein (jaise: AI, SSC, Study Plan)..." onkeyup="filterPosts()" style="width:100%;padding:13px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:14px;margin-bottom:20px;box-shadow:0 4px 14px rgba(29,26,46,.04);" />
+
+<div id="blogGrid" style="display:grid;gap:16px;">
   {% for post in site.posts %}
-  <a href="{{ post.url | relative_url }}" style="display:block;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;text-decoration:none;color:inherit;box-shadow:0 8px 24px rgba(29,26,46,.04);transition:transform .2s;">
+  <a class="blog-card" href="{{ post.url | relative_url }}" style="display:block;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;text-decoration:none!important;color:inherit;box-shadow:0 8px 24px rgba(29,26,46,.04);transition:transform .2s;">
     <span style="display:inline-block;font-size:12px;font-weight:600;background:var(--butter);color:var(--ink);padding:4px 12px;border-radius:99px;margin-bottom:10px;">
-      {{ post.date | date: "%d %B %Y" }}
+      📅 {{ post.date | date: "%d %B %Y" }}
     </span>
-    <h2 style="font-size:clamp(22px,4vw,28px);margin:0 0 8px;">{{ post.title }}</h2>
+    <h2 style="font-size:clamp(21px,4vw,26px);margin:0 0 8px;">{{ post.title }}</h2>
     {% if post.excerpt %}
-    <p style="margin:0;color:var(--muted);font-size:15px;">{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14.5px;">{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
     {% endif %}
+    <span style="font-size:13.5px;font-weight:600;color:var(--coral);">Poora Padhein →</span>
   </a>
   {% else %}
   <div style="text-align:center;padding:40px 20px;background:#fff;border-radius:20px;border:1px dashed var(--line);color:var(--muted);">
@@ -25,3 +28,12 @@ title: Blog
   </div>
   {% endfor %}
 </div>
+
+<script>
+  function filterPosts() {
+    const q = document.getElementById('blogSearch').value.toLowerCase();
+    document.querySelectorAll('.blog-card').forEach(card => {
+      card.style.display = card.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+    });
+  }
+</script>
