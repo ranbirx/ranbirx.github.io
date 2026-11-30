@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fff6ee" />
-  <title>Library — Notes, Tools, PDF & MP3 | Ranbir Kumar</title>
+  <title>Library — Exam Test, Tools, PDF & MP3 | Ranbir Kumar</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,6 @@
     }
     .wrap { width: min(100%, 1040px); margin: 0 auto; padding: 0 20px; }
 
-    /* Top Nav matching Home Page */
     nav.top-nav {
       position: sticky;
       top: 0;
@@ -72,7 +71,6 @@
     .links a:hover, .links a.active-link { color: var(--ink); font-weight: 600; }
     @media(max-width:420px){ .links { gap: 12px; font-size: 13px; } }
 
-    /* Page Header */
     .page-header {
       padding: 36px 20px 24px;
       text-align: center;
@@ -100,7 +98,6 @@
       margin: 10px auto 0;
     }
 
-    /* Filter Tabs */
     .tabs-wrap {
       position: sticky;
       top: 56px;
@@ -141,7 +138,6 @@
       color: #ffffff;
     }
 
-    /* Content Container */
     .container {
       width: min(100%, 840px);
       margin: 24px auto 48px;
@@ -166,23 +162,13 @@
       font-size: 20px;
       font-weight: 600;
       color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       word-break: break-word;
     }
-    .note-text {
-      white-space: pre-wrap;
-      font-size: 15px;
-      color: #3d3950;
-      background: var(--bg);
-      padding: 14px 16px;
-      border-radius: 14px;
-      border-left: 4px solid var(--coral);
-      word-break: break-word;
-    }
-    .note-text a {
-      color: var(--coral);
-      text-decoration: underline;
-      font-weight: 600;
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
     .btn-row {
       display: flex;
@@ -229,29 +215,6 @@
       border: 1px dashed var(--line);
     }
 
-    /* Fullscreen Tool Viewer */
-    #toolViewer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #ffffff;
-      z-index: 100;
-      flex-direction: column;
-    }
-    #toolViewerHeader {
-      background: var(--ink);
-      color: #fff;
-      padding: 12px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    #toolFrame {
-      flex: 1;
-      width: 100%;
-      border: none;
-    }
-
     footer {
       background: var(--ink);
       color: #b9b4cc;
@@ -271,10 +234,6 @@
   </style>
 </head>
 <body>
-<script>
-document.addEventListener('click',function(e){var a=e.target.closest('a[href$=".html"]');if(a&&!a.href.endsWith('library/index.html')){a.target='_blank';a.rel='noopener';}});
-</script>
-  
   <nav class="top-nav">
     <div class="wrap">
       <a class="logo" href="../">Ranbir<b>.</b></a>
@@ -287,16 +246,15 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href$=".
     </div>
   </nav>
 
-
   <header class="page-header">
     <div class="eyebrow">Study & AI Resources</div>
     <h1>Ranbir's <em>Library.</em></h1>
-    <p>Saare useful notes, interactive tools, PDFs aur audio lessons ek hi jagah.</p>
+    <p>Saare useful exam tests, interactive tools, PDFs aur audio lessons ek hi jagah.</p>
   </header>
 
   <div class="tabs-wrap">
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('notes', this)">Notes</button>
+      <button class="tab-btn active" onclick="switchTab('notes', this)">Exam Test</button>
       <button class="tab-btn" onclick="switchTab('tools', this)">Tools</button>
       <button class="tab-btn" onclick="switchTab('pdfs', this)">PDF</button>
       <button class="tab-btn" onclick="switchTab('mp3s', this)">MP3</button>
@@ -305,17 +263,20 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href$=".
 
   <div class="container">
     <div id="notes" class="section active"><div class="status-msg">लोड हो रहा है...</div></div>
-    <div id="tools" class="section"><div class="status-msg">लोड हो रहा है...</div></div>
+
+    <!-- TOOLS SECTION: Alag /tools/ page par jaane ka rasta -->
+    <div id="tools" class="section">
+      <div class="card">
+        <div class="card-title">Smart Student Tools</div>
+        <p class="card-desc">Photo & Signature Resizer, Image to PDF aur AI Study Prompt Generator ek hi jagah.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../tools/" target="_blank" rel="noopener">▶ Tools खोलें</a>
+        </div>
+      </div>
+    </div>
+
     <div id="pdfs" class="section"><div class="status-msg">लोड हो रहा है...</div></div>
     <div id="mp3s" class="section"><div class="status-msg">लोड हो रहा है...</div></div>
-  </div>
-
-  <div id="toolViewer">
-    <div id="toolViewerHeader">
-      <span id="toolViewerTitle" style="font-weight:600;font-size:15px;">Tool</span>
-      <button class="btn btn-secondary" onclick="closeTool()">✕ बंद करें</button>
-    </div>
-    <iframe id="toolFrame"></iframe>
   </div>
 
   <footer>
@@ -325,7 +286,6 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href$=".
 
   <script>
     document.getElementById('y').textContent = new Date().getFullYear();
-window.openTool = function(url) { var fileName = url.split('/').pop(); window.open('../files/' + fileName, '_blank', 'noopener'); };
 
     const USERNAME = "ranbirx";
     const REPO = "ranbirx.github.io";
@@ -342,35 +302,6 @@ window.openTool = function(url) { var fileName = url.split('/').pop(); window.op
       return filename.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ");
     }
 
-    function linkifyText(text) {
-      const escaped = text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-      return escaped.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
-    }
-
-    async function openTool(url, title) {
-      var fileName = url.split('/').pop(); window.open('../files/' + fileName, '_blank', 'noopener'); return;
-      
-      document.getElementById('toolViewerTitle').textContent = title;
-      document.getElementById('toolViewer').style.display = 'flex';
-      const frame = document.getElementById('toolFrame');
-      frame.srcdoc = "<p style='font-family:sans-serif;padding:20px;'>लोड हो रहा है...</p>";
-      try {
-        const res = await fetch(url);
-        const html = await res.text();
-        frame.srcdoc = html;
-      } catch (e) {
-        frame.srcdoc = "<p style='font-family:sans-serif;padding:20px;color:#ff6a3d;'>टूल लोड करने में समस्या आई।</p>";
-      }
-    }
-
-    function closeTool() {
-      document.getElementById('toolViewer').style.display = 'none';
-      document.getElementById('toolFrame').srcdoc = "";
-    }
-
     async function loadFiles() {
       const apiUrl = `https://api.github.com/repos/${USERNAME}/${REPO}/contents/${FOLDER}`;
       try {
@@ -379,16 +310,14 @@ window.openTool = function(url) { var fileName = url.split('/').pop(); window.op
         const items = await res.json();
 
         const notesEl = document.getElementById('notes');
-        const toolsEl = document.getElementById('tools');
         const pdfsEl  = document.getElementById('pdfs');
         const mp3sEl  = document.getElementById('mp3s');
 
         notesEl.innerHTML = "";
-        toolsEl.innerHTML = "";
         pdfsEl.innerHTML  = "";
         mp3sEl.innerHTML  = "";
 
-        let count = { notes: 0, tools: 0, pdfs: 0, mp3s: 0 };
+        let count = { notes: 0, pdfs: 0, mp3s: 0 };
 
         for (const item of items) {
           if (item.type !== "file") continue;
@@ -397,27 +326,16 @@ window.openTool = function(url) { var fileName = url.split('/').pop(); window.op
           const title = cleanName(name);
           const rawUrl = item.download_url;
 
-          if (lower.endsWith(".txt")) {
+          if (lower.endsWith(".html") || lower.endsWith(".htm")) {
             count.notes++;
-            const card = document.createElement("div");
-            card.className = "card";
-            card.innerHTML = `<div class="card-title">${title}</div><div class="note-text">नोट लोड हो रहा है...</div>`;
-            notesEl.appendChild(card);
-
-            fetch(rawUrl).then(r => r.text()).then(txt => {
-              card.querySelector(".note-text").innerHTML = linkifyText(txt);
-            });
-          } 
-          else if (lower.endsWith(".html") || lower.endsWith(".htm")) {
-            count.tools++;
             const card = document.createElement("div");
             card.className = "card";
             card.innerHTML = `
               <div class="card-title">${title}</div>
               <div class="btn-row">
-                <button class="btn btn-primary" onclick="openTool('${rawUrl}', '${title.replace(/'/g, "\\'")}')">▶ टूल खोलें</button>
+                <a class="btn btn-primary" href="../${FOLDER}/${name}" target="_blank" rel="noopener">▶ टेस्ट शुरू करें</a>
               </div>`;
-            toolsEl.appendChild(card);
+            notesEl.appendChild(card);
           } 
           else if (lower.endsWith(".pdf")) {
             count.pdfs++;
@@ -446,14 +364,13 @@ window.openTool = function(url) { var fileName = url.split('/').pop(); window.op
           }
         }
 
-        if (!count.notes) notesEl.innerHTML = '<div class="status-msg">अभी कोई नोट उपलब्ध नहीं है।</div>';
-        if (!count.tools) toolsEl.innerHTML = '<div class="status-msg">अभी कोई HTML टूल उपलब्ध नहीं है।</div>';
+        if (!count.notes) notesEl.innerHTML = '<div class="status-msg">अभी कोई Exam Test उपलब्ध नहीं है।</div>';
         if (!count.pdfs)  pdfsEl.innerHTML  = '<div class="status-msg">अभी कोई PDF उपलब्ध नहीं है।</div>';
         if (!count.mp3s)  mp3sEl.innerHTML  = '<div class="status-msg">अभी कोई MP3 उपलब्ध नहीं है।</div>';
 
       } catch (err) {
-        document.querySelectorAll('.section').forEach(s => {
-          s.innerHTML = '<div class="status-msg">फ़ाइलें लोड नहीं हो सकीं। कृपया सुनिश्चित करें कि <b>ranbirx/Blog</b> रिपॉज़िटरी में <b>files</b> फ़ोल्डर बना हुआ है।</div>';
+        ['notes', 'pdfs', 'mp3s'].forEach(id => {
+          document.getElementById(id).innerHTML = '<div class="status-msg">फ़ाइलें लोड नहीं हो सकीं। कृपया <b>files</b> फ़ोल्डर चेक करें।</div>';
         });
       }
     }
