@@ -3,51 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student AI & Image Tools | Ranbir Kumar</title>
+  <meta name="theme-color" content="#fff6ee" />
+  <title>Library — Exam Test, Tools & Study Material | Ranbir Kumar</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --bg: #fff6ee;
       --ink: #1d1a2e;
       --muted: #6b6679;
       --peach: #ffd9c2;
+      --butter: #fff0b5;
       --mint: #cdeedd;
       --coral: #ff6a3d;
       --card: #ffffff;
-      --line: rgba(29, 26, 46, 0.12);
+      --line: rgba(29, 26, 46, .12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Inter, system-ui, sans-serif;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
-      padding-bottom: 48px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
+    .wrap { width: min(100%, 1040px); margin: 0 auto; padding: 0 20px; }
 
-    /* Top Nav with Back Button */
     nav.top-nav {
       position: sticky;
       top: 0;
       z-index: 25;
-      background: rgba(255, 246, 238, .9);
+      background: rgba(255, 246, 238, .88);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-      margin-bottom: 24px;
     }
-    nav.top-nav .nav-wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 16px;
-      height: 56px;
+    nav.top-nav .wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 56px;
     }
     .logo {
       font-family: Fraunces, Georgia, serif;
@@ -57,512 +56,315 @@
       color: var(--ink);
     }
     .logo b { color: var(--coral); }
-    .back-btn {
-      display: inline-flex;
+    .links {
+      display: flex;
+      gap: 18px;
       align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 99px;
-      background: var(--peach);
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      transition: transform 0.2s;
+      font-size: 14px;
+      font-weight: 500;
     }
-    .back-btn:hover { transform: translateY(-1px); }
+    .links a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .links a:hover, .links a.active-link { color: var(--ink); font-weight: 600; }
+    @media(max-width:420px){ .links { gap: 12px; font-size: 13px; } }
 
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-    header { text-align: center; margin-bottom: 24px; }
+    .page-header {
+      padding: 36px 20px 24px;
+      text-align: center;
+    }
     .eyebrow {
-      font-size: 12px;
+      font-size: 13px;
+      color: var(--muted);
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+      letter-spacing: .06em;
+      margin-bottom: 6px;
     }
-    h1 {
+    .page-header h1 {
       font-family: Fraunces, Georgia, serif;
-      font-size: clamp(28px, 5vw, 40px);
-      line-height: 1.15;
-      margin: 6px 0;
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.1;
     }
-    h1 em { color: var(--coral); font-style: italic; }
-    .sub { color: var(--muted); font-size: 14px; }
+    .page-header h1 em { font-style: italic; color: var(--coral); }
+    .page-header p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 500px;
+      margin: 10px auto 0;
+    }
 
-    /* Tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 56px;
+      z-index: 20;
+      background: rgba(255, 246, 238, .92);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+    }
     .tabs {
       display: flex;
-      gap: 6px;
+      gap: 8px;
+      max-width: 640px;
+      margin: 0 auto;
       background: #fff;
       padding: 5px;
       border-radius: 99px;
       border: 1px solid var(--line);
-      margin-bottom: 20px;
-      box-shadow: 0 4px 16px rgba(29,26,46,.04);
+      box-shadow: 0 4px 16px rgba(29, 26, 46, .04);
     }
     .tab-btn {
       flex: 1;
-      padding: 10px 8px;
+      padding: 9px 10px;
       border: none;
       background: none;
       border-radius: 99px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.2s;
     }
+    .tab-btn:hover { color: var(--ink); }
     .tab-btn.active {
       background: var(--ink);
-      color: #fff;
+      color: #ffffff;
     }
 
-    /* Card */
+    .container {
+      width: min(100%, 840px);
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
     .card {
       background: var(--card);
-      border-radius: 22px;
-      padding: 22px;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(29, 26, 46, .04);
       border: 1px solid var(--line);
-      box-shadow: 0 8px 24px rgba(29,26,46,.04);
-      display: none;
+      transition: transform .2s;
     }
-    .card.active { display: block; }
-    .card h2 {
+    .card:hover { transform: translateY(-2px); }
+    .card-title {
       font-family: Fraunces, Georgia, serif;
-      font-size: 22px;
-      margin-bottom: 6px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+      word-break: break-word;
     }
-    .card p.desc {
+    .card-desc {
       font-size: 14px;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
-
-    /* Form Controls */
-    .field { margin-bottom: 14px; }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    input[type="file"], input[type="number"], input[type="text"], select, textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      font-family: inherit;
-      font-size: 14px;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--coral);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .presets {
+    .btn-row {
       display: flex;
-      gap: 8px;
+      gap: 10px;
+      margin-top: 12px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
     }
-    .chip {
-      padding: 6px 12px;
-      border-radius: 99px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip:hover { background: var(--peach); }
-
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 12px 20px;
+      gap: 6px;
+      padding: 10px 18px;
       border-radius: 99px;
-      border: none;
-      background: var(--ink);
-      color: #fff;
       font-family: inherit;
       font-size: 14px;
       font-weight: 600;
-      cursor: pointer;
-      margin-top: 6px;
       text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s;
     }
-    .btn-coral { background: var(--coral); }
-    .btn-secondary {
-      background: var(--peach);
-      color: var(--ink);
-      margin-top: 10px;
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .btn-coral {
+      background: var(--coral);
+      color: #ffffff;
+    }
+    .affiliate-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .status-msg {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 15px;
+      background: #fff;
+      border-radius: 20px;
+      border: 1px dashed var(--line);
     }
 
-    /* Preview & Output */
-    .preview-box {
-      margin-top: 16px;
-      padding: 14px;
-      background: var(--bg);
-      border-radius: 14px;
+    footer {
+      background: var(--ink);
+      color: #b9b4cc;
       text-align: center;
-      display: none;
+      font-size: 13px;
+      padding: 24px 20px;
     }
-    .preview-box img {
-      max-width: 100%;
-      max-height: 260px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      border: 1px solid var(--line);
-    }
-    .badge {
-      display: inline-block;
-      background: var(--mint);
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    .thumb-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .thumb-grid img {
-      width: 100%;
-      height: 85px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-    }
-    .prompt-out {
-      background: var(--bg);
-      padding: 14px;
-      border-radius: 14px;
-      border-left: 4px solid var(--coral);
-      font-size: 14px;
-      white-space: pre-wrap;
-      margin-top: 14px;
-      display: none;
+    footer b {
+      font-family: Fraunces, Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      color: #fff;
+      font-size: 18px;
+      display: block;
+      margin-bottom: 4px;
     }
   </style>
 </head>
 <body>
   <nav class="top-nav">
-    <div class="nav-wrap">
+    <div class="wrap">
       <a class="logo" href="../">Ranbir<b>.</b></a>
-      <a class="back-btn" href="../library/">← Back to Library</a>
+      <div class="links">
+        <a href="../#about">About</a>
+        <a href="../blog/">Blog</a>
+        <a href="./" class="active-link">Library</a>
+        <a href="../#contact">Contact</a>
+      </div>
     </div>
   </nav>
 
-  <div class="wrap">
-    <header>
-      <div class="eyebrow">Ranbir's Utility Toolkit</div>
-      <h1>Smart Student <em>Tools.</em></h1>
-      <p class="sub">High-quality photo resizer, Image to PDF aur AI Prompt Generator ek hi jagah.</p>
-    </header>
+  <header class="page-header">
+    <div class="eyebrow">Study & AI Resources</div>
+    <h1>Ranbir's <em>Library.</em></h1>
+    <p>Saare useful exam tests, smart tools aur recommended study material ek hi jagah.</p>
+  </header>
 
+  <div class="tabs-wrap">
     <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('resizer', this)">📸 Photo Resizer</button>
-      <button class="tab-btn" onclick="openTab('pdf', this)">📄 Image to PDF</button>
-      <button class="tab-btn" onclick="openTab('prompt', this)">✨ AI Prompt</button>
-    </div>
-
-    <!-- TOOL 1: HIGH-QUALITY PHOTO & SIGNATURE RESIZER -->
-    <div id="resizer" class="card active">
-      <h2>Photo & Signature Resizer</h2>
-      <p class="desc">Bina quality kharab kiye exam forms ke liye photo ya signature ka size KB mein set karein.</p>
-
-      <div class="field">
-        <label>1. Photo ya Signature chunein</label>
-        <input type="file" id="imgInput" accept="image/*" />
-      </div>
-
-      <label>Quick Presets:</label>
-      <div class="presets">
-        <button type="button" class="chip" onclick="setPreset(25, 250, 300)">Passport Photo (25 KB)</button>
-        <button type="button" class="chip" onclick="setPreset(50, 400, 500)">HD Photo (50 KB)</button>
-        <button type="button" class="chip" onclick="setPreset(20, 300, 120)">Signature (20 KB)</button>
-        <button type="button" class="chip" onclick="setPreset(150, 0, 0)">HD Document (150 KB)</button>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label>Target Max Size (KB mein)</label>
-          <input type="number" id="targetKB" value="50" min="5" max="5000" />
-        </div>
-        <div class="field">
-          <label>Format</label>
-          <select id="imgFormat">
-            <option value="image/jpeg">JPEG / JPG (Recommended)</option>
-            <option value="image/webp">WEBP (Better Quality)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label>Width (px) — Optional</label>
-          <input type="number" id="targetW" placeholder="Auto (Sharp)" />
-        </div>
-        <div class="field">
-          <label>Height (px) — Optional</label>
-          <input type="number" id="targetH" placeholder="Auto (Sharp)" />
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Minimum Image Quality: <span id="qVal">85%</span> (Zyada sharp rakhne ke liye)</label>
-        <input type="range" id="minQuality" min="50" max="98" value="85" oninput="document.getElementById('qVal').textContent = this.value + '%'" />
-      </div>
-
-      <button class="btn" onclick="resizeImage()">⚡ High-Quality Resize Karein</button>
-
-      <div id="resizePreview" class="preview-box">
-        <div class="badge" id="sizeInfo">Size: -- KB</div><br>
-        <img id="outputImg" alt="Resized Preview" /><br>
-        <a id="downloadImgBtn" class="btn btn-coral" download="resized-photo.jpg">⬇ Photo Download Karein</a>
-      </div>
-    </div>
-
-    <!-- TOOL 2: IMAGE TO PDF -->
-    <div id="pdf" class="card">
-      <h2>Image to PDF Converter</h2>
-      <p class="desc">Notes ya documents ki photos ko bina blur kiye ek HD PDF mein badlein.</p>
-
-      <div class="field">
-        <label>Photos chunein (Multiple select kar sakte hain)</label>
-        <input type="file" id="pdfImages" accept="image/*" multiple onchange="previewPdfImages()" />
-      </div>
-
-      <div id="pdfThumbs" class="thumb-grid"></div>
-
-      <div class="field" style="margin-top:14px;">
-        <label>PDF File ka Naam</label>
-        <input type="text" id="pdfName" value="My-Study-Notes" placeholder="File name likhein" />
-      </div>
-
-      <button class="btn" onclick="createPDF()">📄 HD PDF Banayein & Download Karein</button>
-    </div>
-
-    <!-- TOOL 3: AI PROMPT GENERATOR -->
-    <div id="prompt" class="card">
-      <h2>AI Study Prompt Generator</h2>
-      <p class="desc">Topic likhein aur ChatGPT / Gemini ke liye best prompt ek click mein banayein.</p>
-
-      <div class="field">
-        <label>Aapka Topic ya Subject kya hai?</label>
-        <input type="text" id="topicInput" placeholder="Jaise: Mughal Empire, Photosynthesis, Python Loops..." />
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label>Aapko kya chahiye?</label>
-          <select id="promptType">
-            <option value="notes">Short Revision Notes</option>
-            <option value="mcq">10 Practice MCQs (Answer ke saath)</option>
-            <option value="simple">Bilkul Aasaan Bhasha mein Samjhayein</option>
-            <option value="plan">7-Day Study Plan</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Language</label>
-          <select id="promptLang">
-            <option value="Hinglish (Hindi + English mix)">Hinglish</option>
-            <option value="Simple Hindi">Hindi</option>
-            <option value="Simple English">English</option>
-          </select>
-        </div>
-      </div>
-
-      <button class="btn" onclick="generatePrompt()">✨ Prompt Generate Karein</button>
-
-      <div id="promptResult" class="prompt-out"></div>
-      <button id="copyPromptBtn" class="btn btn-secondary" style="display:none;" onclick="copyPrompt()">📋 Prompt Copy Karein</button>
+      <button class="tab-btn active" onclick="switchTab('notes', this)">Exam Test</button>
+      <button class="tab-btn" onclick="switchTab('tools', this)">Tools</button>
+      <button class="tab-btn" onclick="switchTab('material', this)">Study Material</button>
     </div>
   </div>
 
+  <div class="container">
+    <!-- TAB 1: EXAM TEST -->
+    <div id="notes" class="section active"><div class="status-msg">लोड हो रहा है...</div></div>
+
+    <!-- TAB 2: TOOLS -->
+    <div id="tools" class="section">
+      <div class="card">
+        <div class="card-title">Smart Student Tools</div>
+        <p class="card-desc">Photo & Signature Resizer, Image to PDF aur Pro AI Study Prompt Generator ek hi jagah.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../tools/">▶ Tools खोलें</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STUDY MATERIAL (AFFILIATE LINKS) -->
+    <div id="material" class="section"><div class="status-msg">लोड हो रहा है...</div></div>
+  </div>
+
+  <footer>
+    <b>Seekho, banao, aage badho.</b>
+    © <span id="y"></span> Ranbir Kumar
+  </footer>
+
   <script>
-    function openTab(id, btn) {
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    const USERNAME = "ranbirx";
+    const REPO = "ranbirx.github.io";
+    const FOLDER = "files";
+
+    function switchTab(tabId, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById(id).classList.add('active');
+      document.getElementById(tabId).classList.add('active');
     }
 
-    // --- TOOL 1: HIGH-QUALITY SMART RESIZER ---
-    function setPreset(kb, w, h) {
-      document.getElementById('targetKB').value = kb;
-      document.getElementById('targetW').value = w || '';
-      document.getElementById('targetH').value = h || '';
+    function cleanName(filename) {
+      return filename.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ");
     }
 
-    function renderCanvas(img, w, h, format, quality) {
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(img, 0, 0, w, h);
-      return canvas.toDataURL(format, quality);
-    }
+    async function loadContent() {
+      const notesEl = document.getElementById('notes');
+      const matEl   = document.getElementById('material');
 
-    function getBytes(dataUrl) {
-      return Math.round((dataUrl.length - 22) * 3 / 4);
-    }
+      // 1. Exam Test files load karein
+      try {
+        const res = await fetch(`https://api.github.com/repos/${USERNAME}/${REPO}/contents/${FOLDER}`);
+        if (!res.ok) throw new Error("फ़ोल्डर नहीं मिला");
+        const items = await res.json();
 
-    function resizeImage() {
-      const file = document.getElementById('imgInput').files[0];
-      if (!file) { alert("Pehle koi photo ya signature chunein!"); return; }
+        notesEl.innerHTML = "";
+        let testCount = 0;
 
-      const targetBytes = (parseInt(document.getElementById('targetKB').value) || 50) * 1024;
-      const customW = parseInt(document.getElementById('targetW').value);
-      const customH = parseInt(document.getElementById('targetH').value);
-      const format = document.getElementById('imgFormat').value;
-      const minFloorQ = (parseInt(document.getElementById('minQuality').value) || 85) / 100;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          let w = customW || img.width;
-          let h = customH || img.height;
-
-          if (!customW && !customH) {
-            let scale = 1.0;
-            let testUrl = renderCanvas(img, w, h, format, minFloorQ);
-            while (getBytes(testUrl) > targetBytes && w > 240) {
-              scale *= 0.85;
-              w = Math.round(img.width * scale);
-              h = Math.round(img.height * scale);
-              testUrl = renderCanvas(img, w, h, format, minFloorQ);
-            }
+        for (const item of items) {
+          if (item.type !== "file") continue;
+          const lower = item.name.toLowerCase();
+          if (lower.endsWith(".html") || lower.endsWith(".htm")) {
+            testCount++;
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+              <div class="card-title">${cleanName(item.name)}</div>
+              <div class="btn-row">
+                <a class="btn btn-primary" href="../${FOLDER}/${item.name}" target="_blank" rel="noopener">▶ टेस्ट शुरू करें</a>
+              </div>`;
+            notesEl.appendChild(card);
           }
-
-          let lowQ = customW || customH ? 0.55 : minFloorQ;
-          let highQ = 0.98;
-          let bestDataUrl = renderCanvas(img, w, h, format, lowQ);
-
-          for (let i = 0; i < 7; i++) {
-            let midQ = (lowQ + highQ) / 2;
-            let dataUrl = renderCanvas(img, w, h, format, midQ);
-            if (getBytes(dataUrl) <= targetBytes) {
-              bestDataUrl = dataUrl;
-              lowQ = midQ;
-            } else {
-              highQ = midQ;
-            }
-          }
-
-          const finalKB = (getBytes(bestDataUrl) / 1024).toFixed(1);
-          document.getElementById('sizeInfo').textContent = `Size: ${finalKB} KB • ${w}×${h} px (Sharp Quality)`;
-          document.getElementById('outputImg').src = bestDataUrl;
-
-          const dlBtn = document.getElementById('downloadImgBtn');
-          dlBtn.href = bestDataUrl;
-          dlBtn.download = format === 'image/webp' ? 'sharp-photo.webp' : 'sharp-photo.jpg';
-          document.getElementById('resizePreview').style.display = 'block';
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // --- TOOL 2: HD IMAGE TO PDF ---
-    function previewPdfImages() {
-      const files = document.getElementById('pdfImages').files;
-      const grid = document.getElementById('pdfThumbs');
-      grid.innerHTML = "";
-      Array.from(files).forEach(file => {
-        const img = document.createElement('img');
-        img.src = URL.createObjectURL(file);
-        grid.appendChild(img);
-      });
-    }
-
-    async function createPDF() {
-      const files = document.getElementById('pdfImages').files;
-      if (!files.length) { alert("Kam se kam 1 photo chunein!"); return; }
-
-      const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF('p', 'mm', 'a4');
-      const pageW = pdf.internal.pageSize.getWidth();
-      const pageH = pdf.internal.pageSize.getHeight();
-
-      for (let i = 0; i < files.length; i++) {
-        const dataUrl = await new Promise(res => {
-          const r = new FileReader();
-          r.onload = e => res(e.target.result);
-          r.readAsDataURL(files[i]);
-        });
-
-        const img = await new Promise(res => {
-          const im = new Image();
-          im.onload = () => res(im);
-          im.src = dataUrl;
-        });
-
-        if (i > 0) pdf.addPage();
-        const ratio = Math.min((pageW - 16) / img.width, (pageH - 16) / img.height);
-        const w = img.width * ratio;
-        const h = img.height * ratio;
-        const x = (pageW - w) / 2;
-        const y = (pageH - h) / 2;
-        pdf.addImage(dataUrl, 'JPEG', x, y, w, h, undefined, 'FAST');
+        }
+        if (!testCount) notesEl.innerHTML = '<div class="status-msg">अभी कोई Exam Test उपलब्ध नहीं है।</div>';
+      } catch (err) {
+        notesEl.innerHTML = '<div class="status-msg">Exam Tests लोड नहीं हो सके।</div>';
       }
 
-      const fileName = (document.getElementById('pdfName').value.trim() || "Study-Notes") + ".pdf";
-      pdf.save(fileName);
-    }
+      // 2. Study Material (Affiliate Links) load karein
+      try {
+        const matRes = await fetch(`../${FOLDER}/study-material.json?t=` + Date.now());
+        if (!matRes.ok) throw new Error("Not found");
+        const list = await matRes.json();
 
-    // --- TOOL 3: AI PROMPT GENERATOR ---
-    function generatePrompt() {
-      const topic = document.getElementById('topicInput').value.trim();
-      if (!topic) { alert("Pehle koi topic likhein!"); return; }
+        matEl.innerHTML = '<p class="affiliate-note">Disclosure: Kuch links affiliate links ho sakte hain, jisse aapko bina kisi extra kharch ke is platform ko support milta hai.</p>';
+        
+        if (!list.length) {
+          matEl.innerHTML += '<div class="status-msg">अभी कोई Study Material उपलब्ध नहीं है।</div>';
+          return;
+        }
 
-      const type = document.getElementById('promptType').value;
-      const lang = document.getElementById('promptLang').value;
-      let promptText = "";
-
-      if (type === "notes") {
-        promptText = `Mujhe "${topic}" par exam-oriented short revision notes bana kar do. Language ${lang} rakho. Important points ko bullet points mein likho, key dates/formulas ko bold karo, aur aakhir mein 3 quick memory tricks bhi do.`;
-      } else if (type === "mcq") {
-        promptText = `"${topic}" par competitive exam level ke 10 important Multiple Choice Questions (MCQs) banao. Language ${lang} rakho. Har sawal ke 4 options do aur sabhi sawalon ke baad unke sahi jawab aur short explanation bhi likho.`;
-      } else if (type === "simple") {
-        promptText = `Mujhe "${topic}" ko bilkul aasaan bhasha (${lang}) mein samjhao jaise kisi beginner ko samjhate hain. Real-life examples ka use karo aur mushkil shabdon se bacho.`;
-      } else {
-        promptText = `Mujhe "${topic}" ko 7 din mein complete karne ke liye ek practical daily study plan bana kar do. Language ${lang} rakho, aur har din ke liye revision aur practice ka time bhi shamil karo.`;
+        list.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="card-title">${item.title}</div>
+            ${item.desc ? `<p class="card-desc">${item.desc}</p>` : ''}
+            <div class="btn-row">
+              <a class="btn btn-coral" href="${item.link}" target="_blank" rel="nofollow sponsored noopener">${item.button || "🛒 Abhi Dekhein"}</a>
+            </div>`;
+          matEl.appendChild(card);
+        });
+      } catch (e) {
+        matEl.innerHTML = '<div class="status-msg">अभी कोई Study Material उपलब्ध नहीं है।</div>';
       }
-
-      const out = document.getElementById('promptResult');
-      out.textContent = promptText;
-      out.style.display = 'block';
-      document.getElementById('copyPromptBtn').style.display = 'inline-flex';
     }
 
-    function copyPrompt() {
-      const text = document.getElementById('promptResult').textContent;
-      navigator.clipboard.writeText(text);
-      const btn = document.getElementById('copyPromptBtn');
-      btn.textContent = "✅ Copy Ho Gaya!";
-      setTimeout(() => { btn.textContent = "📋 Prompt Copy Karein"; }, 2000);
-    }
+    loadContent();
   </script>
 </body>
 </html>
