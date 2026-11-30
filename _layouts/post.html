@@ -3,18 +3,36 @@ layout: default
 ---
 <article style="background:#fff;border:1px solid rgba(29,26,46,.12);border-radius:24px;padding:30px 24px;box-shadow:0 12px 32px rgba(29,26,46,.05);">
   <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid rgba(29,26,46,.12);">
-    <span style="display:inline-block;font-size:13px;font-weight:600;background:#fff0b5;color:#1d1a2e;padding:4px 12px;border-radius:99px;margin-bottom:10px;">
-      {{ page.date | date: "%d %B %Y" }}
+    <span style="display:inline-block;font-size:12.5px;font-weight:600;background:#fff0b5;color:#1d1a2e;padding:4px 12px;border-radius:99px;margin-bottom:10px;">
+      📅 {{ page.date | date: "%d %B %Y" }} • By Ranbir Kumar
     </span>
     <h1 style="font-size:clamp(26px,5vw,38px);margin:0;">{{ page.title }}</h1>
   </div>
 
-  <div style="font-size:16px;color:#1d1a2e;">
+  <div class="post-body" style="font-size:16px;color:#1d1a2e;">
     {{ content }}
   </div>
 
-  <div style="margin-top:32px;padding-top:18px;border-top:1px solid rgba(29,26,46,.12);">
-    <a href="{{ '/blog/' | relative_url }}"
-      style="font-weight:600;font-size:14px;">← Saare Blog Posts Dekhein</a>
+  <!-- Helpful Student Resources Box (SEO Internal Linking) -->
+  <div style="margin-top:32px;padding:18px;background:#fff6ee;border:1px solid rgba(29,26,46,.12);border-radius:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div>
+      <strong style="display:block;font-size:15px;color:#1d1a2e;">Taiyari ko aur tez banayein:</strong>
+      <span style="font-size:13.5px;color:#6b6679;">Free Exam Mock Tests aur Photo Resizer / AI Tools try karein.</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="{{ '/exam-test/' | relative_url }}" style="background:#1d1a2e;color:#fff;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;text-decoration:none;">▶ Exam Test</a>
+      <a href="{{ '/tools/' | relative_url }}" style="background:#ff6a3d;color:#fff;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;text-decoration:none;">⚡ Tools</a>
+    </div>
+  </div>
+
+  <div style="margin-top:22px;padding-top:16px;border-top:1px solid rgba(29,26,46,.12);">
+    <a href="{{ '/blog/' | relative_url }}" style="font-weight:600;font-size:14px;text-decoration:none;">← Saare Blog Posts Dekhein</a>
   </div>
 </article>
+
+<style>
+  .post-body img { max-width: 100%; height: auto; border-radius: 14px; margin: 14px 0; }
+  .post-body h2, .post-body h3 { margin-top: 24px; margin-bottom: 10px; }
+  .post-body p { margin-bottom: 14px; }
+  .post-body ul, .post-body ol { padding-left: 20px; margin-bottom: 14px; }
+</style>
