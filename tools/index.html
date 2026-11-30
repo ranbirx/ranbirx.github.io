@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student AI & Image Tools | Ranbir Kumar</title>
+  <meta name="theme-color" content="#fff6ee" />
+  <title>Free Student & AI Utility Tools | Ranbir's Study Hub</title>
+  <meta name="description" content="Free online tools for students: SSC Photo & Signature Resizer (20KB), Offline Image to PDF Converter, and Pro AI Study Prompt Generator." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #fff6ee;
       --ink: #1d1a2e;
       --muted: #6b6679;
       --peach: #ffd9c2;
+      --butter: #fff0b5;
       --mint: #cdeedd;
       --coral: #ff6a3d;
       --card: #ffffff;
-      --line: rgba(29, 26, 46, 0.12);
+      --line: rgba(29, 26, 46, .12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -25,727 +28,147 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
-      padding-bottom: 48px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
+    .wrap { width: min(100%, 1040px); margin: 0 auto; padding: 0 20px; }
 
-    /* Top Nav with Back Button */
     nav.top-nav {
       position: sticky;
       top: 0;
-      z-index: 25;
-      background: rgba(255, 246, 238, .92);
+      z-index: 30;
+      background: rgba(255, 246, 238, .94);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-      margin-bottom: 24px;
     }
-    nav.top-nav .nav-wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 16px;
-      height: 56px;
+    nav.top-nav .wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 58px;
     }
     .logo {
       font-family: Fraunces, Georgia, serif;
       font-weight: 600;
-      font-size: 20px;
+      font-size: 21px;
       text-decoration: none;
       color: var(--ink);
     }
     .logo b { color: var(--coral); }
-    .back-btn {
-      display: inline-flex;
+    .links {
+      display: flex;
+      gap: 16px;
       align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 99px;
-      background: var(--peach);
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
     }
+    .links a {
+      text-decoration: none;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .links a:hover, .links a.active { color: var(--ink); }
+    @media(max-width:440px){
+      .links { gap: 10px; font-size: 12.5px; }
+      .logo { font-size: 19px; }
+    }
 
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-    header { text-align: center; margin-bottom: 24px; }
+    .page-header {
+      padding: 36px 20px 24px;
+      text-align: center;
+    }
     .eyebrow {
       font-size: 12px;
-      font-weight: 600;
+      color: var(--muted);
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+      letter-spacing: .06em;
+      margin-bottom: 6px;
     }
-    h1 {
+    .page-header h1 {
       font-family: Fraunces, Georgia, serif;
-      font-size: clamp(28px, 5vw, 40px);
-      line-height: 1.15;
-      margin: 6px 0;
-    }
-    h1 em { color: var(--coral); font-style: italic; }
-    .sub { color: var(--muted); font-size: 14px; }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 6px;
-      background: #fff;
-      padding: 5px;
-      border-radius: 99px;
-      border: 1px solid var(--line);
-      margin-bottom: 20px;
-      box-shadow: 0 4px 16px rgba(29,26,46,.04);
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 10px 8px;
-      border: none;
-      background: none;
-      border-radius: 99px;
-      font-family: inherit;
-      font-size: 13px;
+      font-size: clamp(30px, 6vw, 46px);
       font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: 0.2s;
+      line-height: 1.12;
     }
-    .tab-btn.active {
-      background: var(--ink);
-      color: #fff;
+    .page-header h1 em { font-style: italic; color: var(--coral); }
+    .page-header p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 540px;
+      margin: 10px auto 0;
     }
 
-    /* Card */
+    .container {
+      width: min(100%, 920px);
+      margin: 10px auto 44px;
+      padding: 0 20px;
+      flex: 1;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 18px;
+    }
     .card {
       background: var(--card);
       border-radius: 22px;
-      padding: 22px;
+      padding: 24px;
       border: 1px solid var(--line);
-      box-shadow: 0 8px 24px rgba(29,26,46,.04);
-      display: none;
+      box-shadow: 0 8px 24px rgba(29, 26, 46, .04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .2s;
     }
-    .card.active { display: block; }
+    .card:hover { transform: translateY(-3px); }
+    .tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+    .tag-peach { background: var(--peach); }
+    .tag-butter { background: var(--butter); }
+    .tag-mint { background: var(--mint); }
     .card h2 {
       font-family: Fraunces, Georgia, serif;
       font-size: 22px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .card p.desc {
+    .card p {
       font-size: 14px;
       color: var(--muted);
       margin-bottom: 18px;
     }
-
-    /* Form Controls */
-    .field { margin-bottom: 14px; }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    input[type="file"], input[type="number"], input[type="text"], select, textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      font-family: inherit;
-      font-size: 14px;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--coral);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .presets {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .chip {
-      padding: 6px 12px;
-      border-radius: 99px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip:hover { background: var(--peach); }
-
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 99px;
-      border: none;
-      background: var(--ink);
-      color: #fff;
       font-family: inherit;
       font-size: 14px;
       font-weight: 600;
-      cursor: pointer;
-      margin-top: 6px;
       text-decoration: none;
+      background: var(--ink);
+      color: #fff;
     }
     .btn-coral { background: var(--coral); }
-    .btn-secondary {
-      background: var(--peach);
-      color: var(--ink);
-      margin-top: 10px;
-    }
 
-    /* Preview & Output */
-    .preview-box {
-      margin-top: 16px;
-      padding: 14px;
-      background: var(--bg);
-      border-radius: 14px;
-      text-align: center;
-      display: none;
-    }
-    .preview-box img {
-      max-width: 100%;
-      max-height: 260px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      border: 1px solid var(--line);
-    }
-    .badge {
-      display: inline-block;
-      background: var(--mint);
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    .thumb-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .thumb-grid img {
+    .social-strip {
       width: 100%;
-      height: 85px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-    }
-    .prompt-out {
-      background: var(--bg);
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--coral);
-      font-size: 13.5px;
-      line-height: 1.55;
-      margin-top: 14px;
-      display: none;
-      width: 100%;
-      min-height: 190px;
-      font-family: inherit;
-      color: var(--ink);
-    }
-  </style>
-</head>
-<body>
-  <nav class="top-nav">
-    <div class="nav-wrap">
-      <a class="logo" href="../">Ranbir<b>.</b></a>
-      <a class="back-btn" href="../library/">← Back to Library</a>
-    </div>
-  </nav>
-
-  <div class="wrap">
-    <header>
-      <div class="eyebrow">Ranbir's Utility Toolkit</div>
-      <h1>Smart Student <em>Tools.</em></h1>
-      <p class="sub">High-quality photo resizer, Image to PDF aur Pro AI Prompt Generator ek hi jagah.</p>
-    </header>
-
-    <div class="tabs">
-      <button type="button" class="tab-btn active" onclick="openTab('resizer', this)">📸 Photo Resizer</button>
-      <button type="button" class="tab-btn" onclick="openTab('pdf', this)">📄 Image to PDF</button>
-      <button type="button" class="tab-btn" onclick="openTab('prompt', this)">✨ Pro AI Prompt</button>
-    </div>
-
-    <!-- TOOL 1: HIGH-QUALITY PHOTO & SIGNATURE RESIZER -->
-    <div id="resizer" class="card active">
-      <h2>Photo & Signature Resizer</h2>
-      <p class="desc">Bina quality kharab kiye exam forms ke liye photo ya signature ka size KB mein set karein.</p>
-
-      <div class="field">
-        <label>1. Photo ya Signature chunein</label>
-        <input type="file" id="imgInput" accept="image/*" />
-      </div>
-
-      <label>Quick Presets:</label>
-      <div class="presets">
-        <button type="button" class="chip" onclick="setPreset(25, 250, 300)">Passport Photo (25 KB)</button>
-        <button type="button" class="chip" onclick="setPreset(50, 400, 500)">HD Photo (50 KB)</button>
-        <button type="button" class="chip" onclick="setPreset(20, 300, 120)">Signature (20 KB)</button>
-        <button type="button" class="chip" onclick="setPreset(150, 0, 0)">HD Document (150 KB)</button>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label>Target Max Size (KB mein)</label>
-          <input type="number" id="targetKB" value="50" min="5" max="5000" />
-        </div>
-        <div class="field">
-          <label>Format</label>
-          <select id="imgFormat">
-            <option value="image/jpeg">JPEG / JPG (Recommended)</option>
-            <option value="image/webp">WEBP (Better Quality)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label>Width (px) — Optional</label>
-          <input type="number" id="targetW" placeholder="Auto (Sharp)" />
-        </div>
-        <div class="field">
-          <label>Height (px) — Optional</label>
-          <input type="number" id="targetH" placeholder="Auto (Sharp)" />
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Minimum Image Quality: <span id="qVal">85%</span></label>
-        <input type="range" id="minQuality" min="50" max="98" value="85" oninput="document.getElementById('qVal').textContent = this.value + '%'" />
-      </div>
-
-      <button type="button" class="btn" onclick="resizeImage()">⚡ High-Quality Resize Karein</button>
-
-      <div id="resizePreview" class="preview-box">
-        <div class="badge" id="sizeInfo">Size: -- KB</div><br>
-        <img id="outputImg" alt="Resized Preview" /><br>
-        <a id="downloadImgBtn" class="btn btn-coral" download="resized-photo.jpg">⬇ Photo Download Karein</a>
-      </div>
-    </div>
-
-    <!-- TOOL 2: BUILT-IN IMAGE TO PDF -->
-    <div id="pdf" class="card">
-      <h2>Image to PDF Converter</h2>
-      <p class="desc">Notes ya documents ki photos ko bina internet dependency ke turant PDF banayein.</p>
-
-      <div class="field">
-        <label>Photos chunein (Multiple select kar sakte hain)</label>
-        <input type="file" id="pdfImages" accept="image/*" multiple onchange="previewPdfImages()" />
-      </div>
-
-      <div id="pdfThumbs" class="thumb-grid"></div>
-
-      <div class="field" style="margin-top:14px;">
-        <label>PDF File ka Naam</label>
-        <input type="text" id="pdfName" value="My-Study-Notes" placeholder="File name likhein" />
-      </div>
-
-      <button type="button" class="btn" id="pdfBtn" onclick="createPDF()">📄 PDF Banayein & Download Karein</button>
-
-      <div id="pdfReadyBox" class="preview-box">
-        <div class="badge" id="pdfStatus">✅ PDF Taiyar Hai!</div><br>
-        <a id="downloadPdfLink" class="btn btn-coral" download="My-Study-Notes.pdf">⬇ PDF Download Karein</a>
-      </div>
-    </div>
-
-    <!-- TOOL 3: PRO AI PROMPT GENERATOR -->
-    <div id="prompt" class="card">
-      <h2>Pro AI Study Prompt Generator</h2>
-      <p class="desc">ChatGPT, Gemini ya Claude se topper-level notes, MCQs aur explanations nikalne ke liye structured prompt banayein.</p>
-
-      <div class="field">
-        <label>1. Topic ya Chapter ka Naam likhein</label>
-        <input type="text" id="topicInput" placeholder="Jaise: 1857 Revolt, Trigonometry, Python Functions..." />
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label>2. Goal / Output Type</label>
-          <select id="promptType">
-            <option value="notes">Exam-Cracker Master Notes</option>
-            <option value="mcq">15 Hard MCQs + Detailed Solutions</option>
-            <option value="simple">Zero-to-Hero Deep Explanation</option>
-            <option value="pyq">Repeated Questions & Exam Traps</option>
-            <option value="answer">Mains / Long Answer Structure</option>
-            <option value="plan">7-Day Active Recall Study Plan</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>3. Exam / Difficulty Level</label>
-          <select id="examLevel">
-            <option value="Competitive Exams (SSC, Railway, Banking, State Exams)">SSC / Railway / State Exam</option>
-            <option value="UPSC / State PCS (Analytical & Conceptual)">UPSC / State PCS</option>
-            <option value="Class 10th / 12th Board Exams">Board Exams (10th / 12th)</option>
-            <option value="College / Technical / Coding Interview">College / Coding</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>4. Output Language</label>
-        <select id="promptLang">
-          <option value="Hinglish (Natural Hindi + English technical terms)">Hinglish (Best for Understanding)</option>
-          <option value="Shuddh aur Saral Hindi">Simple Hindi</option>
-          <option value="Clear & Crisp English">Clear English</option>
-        </select>
-      </div>
-
-      <button type="button" class="btn" onclick="generatePrompt()">✨ Pro Prompt Generate Karein</button>
-
-      <textarea id="promptResult" class="prompt-out" readonly></textarea>
-      <button type="button" id="copyPromptBtn" class="btn btn-secondary" style="display:none;" onclick="copyPrompt()">📋 Pro Prompt Copy Karein</button>
-    </div>
-  </div>
-
-  <script>
-    function openTab(id, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(id).classList.add('active');
-    }
-
-    // --- TOOL 1: HIGH-QUALITY SMART RESIZER ---
-    function setPreset(kb, w, h) {
-      document.getElementById('targetKB').value = kb;
-      document.getElementById('targetW').value = w || '';
-      document.getElementById('targetH').value = h || '';
-    }
-
-    function renderCanvas(img, w, h, format, quality) {
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(img, 0, 0, w, h);
-      return canvas.toDataURL(format, quality);
-    }
-
-    function getBytes(dataUrl) {
-      return Math.round((dataUrl.length - 22) * 3 / 4);
-    }
-
-    function resizeImage() {
-      const file = document.getElementById('imgInput').files[0];
-      if (!file) { alert("Pehle koi photo ya signature chunein!"); return; }
-
-      const targetBytes = (parseInt(document.getElementById('targetKB').value) || 50) * 1024;
-      const customW = parseInt(document.getElementById('targetW').value);
-      const customH = parseInt(document.getElementById('targetH').value);
-      const format = document.getElementById('imgFormat').value;
-      const minFloorQ = (parseInt(document.getElementById('minQuality').value) || 85) / 100;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          let w = customW || img.width;
-          let h = customH || img.height;
-
-          if (!customW && !customH) {
-            let scale = 1.0;
-            let testUrl = renderCanvas(img, w, h, format, minFloorQ);
-            while (getBytes(testUrl) > targetBytes && w > 240) {
-              scale *= 0.85;
-              w = Math.round(img.width * scale);
-              h = Math.round(img.height * scale);
-              testUrl = renderCanvas(img, w, h, format, minFloorQ);
-            }
-          }
-
-          let lowQ = customW || customH ? 0.55 : minFloorQ;
-          let highQ = 0.98;
-          let bestDataUrl = renderCanvas(img, w, h, format, lowQ);
-
-          for (let i = 0; i < 7; i++) {
-            let midQ = (lowQ + highQ) / 2;
-            let dataUrl = renderCanvas(img, w, h, format, midQ);
-            if (getBytes(dataUrl) <= targetBytes) {
-              bestDataUrl = dataUrl;
-              lowQ = midQ;
-            } else {
-              highQ = midQ;
-            }
-          }
-
-          const finalKB = (getBytes(bestDataUrl) / 1024).toFixed(1);
-          document.getElementById('sizeInfo').textContent = `Size: ${finalKB} KB • ${w}×${h} px (Sharp Quality)`;
-          document.getElementById('outputImg').src = bestDataUrl;
-
-          const dlBtn = document.getElementById('downloadImgBtn');
-          dlBtn.href = bestDataUrl;
-          dlBtn.download = format === 'image/webp' ? 'sharp-photo.webp' : 'sharp-photo.jpg';
-          document.getElementById('resizePreview').style.display = 'block';
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // --- TOOL 2: PURE OFFLINE-READY IMAGE TO PDF ---
-    function previewPdfImages() {
-      const files = document.getElementById('pdfImages').files;
-      const grid = document.getElementById('pdfThumbs');
-      grid.innerHTML = "";
-      document.getElementById('pdfReadyBox').style.display = 'none';
-      Array.from(files).forEach(file => {
-        const img = document.createElement('img');
-        img.src = URL.createObjectURL(file);
-        grid.appendChild(img);
-      });
-    }
-
-    async function createPDF() {
-      const files = document.getElementById('pdfImages').files;
-      if (!files.length) { alert("Kam se kam 1 photo chunein!"); return; }
-
-      const btn = document.getElementById('pdfBtn');
-      btn.textContent = "⏳ PDF ban rahi hai...";
-      btn.disabled = true;
-
-      try {
-        const pages = [];
-        for (let i = 0; i < files.length; i++) {
-          const dataUrl = await new Promise((resolve, reject) => {
-            const r = new FileReader();
-            r.onload = e => resolve(e.target.result);
-            r.onerror = reject;
-            r.readAsDataURL(files[i]);
-          });
-
-          const img = await new Promise((resolve, reject) => {
-            const im = new Image();
-            im.onload = () => resolve(im);
-            im.onerror = reject;
-            im.src = dataUrl;
-          });
-
-          const maxDim = 1600;
-          let w = img.width, h = img.height;
-          if (w > maxDim || h > maxDim) {
-            const ratio = Math.min(maxDim / w, maxDim / h);
-            w = Math.round(w * ratio);
-            h = Math.round(h * ratio);
-          }
-
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-
-          const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.88);
-          const binaryStr = atob(jpegDataUrl.split(',')[1]);
-          const bytes = new Uint8Array(binaryStr.length);
-          for (let j = 0; j < binaryStr.length; j++) bytes[j] = binaryStr.charCodeAt(j);
-          pages.push({ bytes, w, h });
-        }
-
-        const enc = new TextEncoder();
-        const chunks = [];
-        let offset = 0;
-        const xref = [0];
-
-        function pushStr(str) {
-          const b = enc.encode(str);
-          chunks.push(b);
-          offset += b.length;
-        }
-        function pushBytes(b) {
-          chunks.push(b);
-          offset += b.length;
-        }
-
-        pushStr("%PDF-1.3\n");
-        const pageIds = [];
-        let nextId = 3;
-        for (let i = 0; i < pages.length; i++) {
-          pageIds.push({ pageId: nextId, contentId: nextId + 1, imgId: nextId + 2 });
-          nextId += 3;
-        }
-
-        xref[1] = offset;
-        pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-
-        xref[2] = offset;
-        const kids = pageIds.map(p => `${p.pageId} 0 R`).join(" ");
-        pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${pages.length} >>\nendobj\n`);
-
-        for (let i = 0; i < pages.length; i++) {
-          const p = pages[i];
-          const ids = pageIds[i];
-          const a4W = 595, a4H = 842, margin = 20;
-          const scale = Math.min((a4W - margin * 2) / p.w, (a4H - margin * 2) / p.h);
-          const drawW = (p.w * scale).toFixed(2);
-          const drawH = (p.h * scale).toFixed(2);
-          const drawX = ((a4W - drawW) / 2).toFixed(2);
-          const drawY = ((a4H - drawH) / 2).toFixed(2);
-
-          xref[ids.pageId] = offset;
-          pushStr(`${ids.pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${a4W} ${a4H}] /Resources << /XObject << /Im0 ${ids.imgId} 0 R >> >> /Contents ${ids.contentId} 0 R >>\nendobj\n`);
-
-          const stream = `q\n${drawW} 0 0 ${drawH} ${drawX} ${drawY} cm\n/Im0 Do\nQ\n`;
-          xref[ids.contentId] = offset;
-          pushStr(`${ids.contentId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`);
-
-          xref[ids.imgId] = offset;
-          pushStr(`${ids.imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >>\nstream\n`);
-          pushBytes(p.bytes);
-          pushStr("\nendstream\nendobj\n");
-        }
-
-        const xrefStart = offset;
-        pushStr(`xref\n0 ${nextId}\n0000000000 65535 f \n`);
-        for (let id = 1; id < nextId; id++) {
-          pushStr(String(xref[id]).padStart(10, '0') + " 00000 n \n");
-        }
-        pushStr(`trailer\n<< /Size ${nextId} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
-
-        const blob = new Blob(chunks, { type: "application/pdf" });
-        const pdfUrl = URL.createObjectURL(blob);
-        const fileName = (document.getElementById('pdfName').value.trim() || "Study-Notes") + ".pdf";
-
-        const dlLink = document.getElementById('downloadPdfLink');
-        dlLink.href = pdfUrl;
-        dlLink.download = fileName;
-        document.getElementById('pdfStatus').textContent = `✅ ${pages.length} Page PDF Taiyar Hai!`;
-        document.getElementById('pdfReadyBox').style.display = 'block';
-        dlLink.click();
-      } catch (err) {
-        alert("PDF banane mein samasya aayi: " + err.message);
-      } finally {
-        btn.textContent = "📄 PDF Banayein & Download Karein";
-        btn.disabled = false;
-      }
-    }
-
-    // --- TOOL 3: PRO-LEVEL AI PROMPT GENERATOR ---
-    function generatePrompt() {
-      const topicInput = document.getElementById('topicInput');
-      const topic = topicInput.value.trim();
-      if (!topic) {
-        alert("Pehle koi topic likhein!");
-        topicInput.focus();
-        return;
-      }
-
-      const type = document.getElementById('promptType').value;
-      const level = document.getElementById('examLevel').value;
-      const lang = document.getElementById('promptLang').value;
-      let promptText = "";
-
-      if (type === "notes") {
-        promptText = `Act as an expert mentor and topper educator for ${level}. Create ultra-crisp, high-retention revision notes on the topic: "${topic}".
-
-Strict Output Structure:
-1. **Core Concept (2-Line Hook):** Explain the essence of the topic simply.
-2. **High-Yield Facts & Key Points:** Use structured bullet points with **bold** keywords, dates, formulas, or articles.
-3. **Comparison / Quick Table:** Include a markdown table if there are sub-types, rules, or differences.
-4. **Exam Traps & Confusing Points:** Highlight 3 common mistakes students make in exams on this topic.
-5. **Memory Mnemonic / Shortcut:** Give 1 clever trick to remember the hardest part permanently.
-
-Language: ${lang}. Keep it direct, zero fluff, and 100% exam-focused.`;
-      } 
-      else if (type === "mcq") {
-        promptText = `Act as a senior exam paper setter for ${level}. Design 15 high-quality, exam-level Multiple Choice Questions (MCQs) on: "${topic}".
-
-Question Mix & Rules:
-- 5 Conceptual/Direct questions, 5 Statement-based/Tricky questions, and 5 Application/Previous-Year style questions.
-- Provide 4 realistic, close options (A, B, C, D) for each question.
-- **IMPORTANT:** Do NOT show answers immediately below each question. List all 15 questions first so I can test myself.
-- At the very end, provide a clean **Answer Key** with a 2-line crisp explanation for why the correct option is right and why the closest distractor is wrong.
-
-Language: ${lang}.`;
-      } 
-      else if (type === "simple") {
-        promptText = `Act as a Feynman-style master teacher. Explain "${topic}" to me from absolute zero to advanced clarity, tailored for ${level}.
-
-Follow this exact flow:
-1. **Real-Life Analogy:** Start with a relatable everyday example before using any technical jargon.
-2. **Step-by-Step Breakdown:** Break the topic into 3 to 4 small, logical building blocks.
-3. **Why It Matters:** Explain how questions are framed from this topic in real exams or practical scenarios.
-4. **Self-Check Question:** End with 1 quick thought-provoking question to verify if I truly understood the concept.
-
-Language: ${lang}. Tone: Warm, clear, and engaging—no textbook lecturing.`;
-      } 
-      else if (type === "pyq") {
-        promptText = `Act as an exam trend analyst for ${level}. Analyze the topic "${topic}" based on recurring exam patterns and frequently asked questions.
-
-Provide:
-1. **Top 5 Most Repeated Sub-Topics:** Rank what examiners love asking the most from this chapter.
-2. **5 Classic Trap Questions:** Show how examiners twist words to confuse students on this topic, along with how to spot the right answer quickly.
-3. **Rapid-Fire One-Liners:** 10 super-short facts from "${topic}" that frequently appear in exams.
-
-Language: ${lang}.`;
-      } 
-      else if (type === "answer") {
-        promptText = `Act as an experienced evaluator for ${level}. Build a high-scoring, structured model answer framework for: "${topic}".
-
-Format:
-1. **Impactful Introduction (30–40 words):** Define the core theme with context/data.
-2. **Structured Body (Subheadings + Bullet Points):** Cover multi-dimensional aspects (causes, impact, pros/cons, or technical steps) with **bold** keywords.
-3. **Balanced Way Forward / Conclusion (30 words):** End with a forward-looking, crisp closing statement.
-4. **Value-Addition Box:** Suggest 2 diagrams, flowcharts, or examples I can draw to score extra marks.
-
-Language: ${lang}.`;
-      } 
-      else {
-        promptText = `Act as an elite academic coach for ${level}. Build a practical, high-efficiency 7-Day Mastery & Active Recall Plan for: "${topic}".
-
-Rules:
-- Divide each day into **Learn (40%)**, **Practice (40%)**, and **Active Recall/Revision (20%)**.
-- Keep daily targets realistic (1.5 to 2 hours/day) so I don't burn out.
-- Include specific self-testing tasks on Day 3, Day 5, and a full mock test + error-log review on Day 7.
-
-Language: ${lang}.`;
-      }
-
-      const out = document.getElementById('promptResult');
-      out.value = promptText;
-      out.style.display = 'block';
-      document.getElementById('copyPromptBtn').style.display = 'inline-flex';
-    }
-
-    function copyPrompt() {
-      const out = document.getElementById('promptResult');
-      out.select();
-      out.setSelectionRange(0, 99999);
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(out.value);
-        } else {
-          document.execCommand('copy');
-        }
-      } catch (e) {
-        document.execCommand('copy');
-      }
-      const btn = document.getElementById('copyPromptBtn');
-      btn.textContent = "✅ Pro Prompt Copy Ho Gaya!";
-      setTimeout(() => { btn.textContent = "📋 Pro Prompt Copy Karein"; }, 2000);
-    }
-  </script>
-</body>
-</html>
+      padding: 14px 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap
