@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff6ee" />
+  <title>Contact Us | Ranbir's Study Hub</title>
+  <meta name="description" content="Get in touch with Ranbir's Study Hub for questions, mock test feedback, or collaboration." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fff6ee; --ink: #1d1a2e; --muted: #6b6679; --peach: #ffd9c2; --mint: #cdeedd; --coral: #ff6a3d; --card: #ffffff; --line: rgba(29, 26, 46, .12); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
+    .wrap { width: min(100%, 1040px); margin: 0 auto; padding: 0 20px; }
+    nav.top-nav { position: sticky; top: 0; z-index: 30; background: rgba(255, 246, 238, .94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    nav.top-nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+    .logo { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 21px; text-decoration: none; color: var(--ink); }
+    .logo b { color: var(--coral); }
+    .links { display: flex; gap: 16px; align-items: center; font-size: 13.5px; font-weight: 600; }
+    .links a { text-decoration: none; color: var(--muted); white-space: nowrap; }
+    .links a:hover { color: var(--ink); }
+    @media(max-width:440px){ .links { gap: 10px; font-size: 12.5px; } .logo { font-size: 19px; } }
+    .container { width: min(100%, 720px); margin: 32px auto 44px; padding: 0 20px; flex: 1; }
+    .card { background: var(--card); border-radius: 22px; padding: 28px; border: 1px solid var(--line); }
+    h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin-bottom: 10px; }
+    h1 em { color: var(--coral); font-style: italic; }
+    p { font-size: 15px; color: var(--muted); margin-bottom: 16px; }
+    .contact-item { background: var(--bg); padding: 16px 20px; border-radius: 16px; margin-bottom: 14px; border: 1px solid var(--line); }
+    .contact-item b { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 4px; }
+    .contact-item a { font-size: 16px; font-weight: 600; color: var(--ink); text-decoration: none; }
+    .contact-item a:hover { color: var(--coral); }
+    .social-list { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .social-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 99px; background: var(--peach); color: var(--ink); font-size: 13.5px; font-weight: 600; text-decoration: none; }
+    .social-pill:hover { background: var(--coral); color: #fff; }
+    .social-strip { width: 100%; padding: 14px 20px 22px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .social-strip a { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); background: #fff; border: 1px solid var(--line); text-decoration: none; }
+    .social-strip svg { width: 18px; height: 18px; fill: currentColor; }
+    footer { background: var(--ink); color: #b9b4cc; text-align: center; font-size: 13px; padding: 32px 20px; margin-top: auto; }
+    footer b { font-family: Fraunces, Georgia, serif; font-style: italic; font-weight: 500; color: #fff; font-size: 20px; display: block; margin-bottom: 8px; }
+    .footer-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin: 14px 0; }
+    .footer-links a { color: #ffd9c2; font-size: 13px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="wrap">
+      <a class="logo" href="../">Ranbir<b>.</b></a>
+      <div class="links">
+        <a href="../exam-test/">Exam Test</a>
+        <a href="../study-material/">Study Material</a>
+        <a href="../tools/">Tools</a>
+        <a href="../blog/">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h1>Contact <em>Us.</em></h1>
+      <p>Kisi bhi sawaal, exam test feedback, tool suggestion, ya collaboration ke liye aap humein seedha email ya social media ke zariye sampark kar sakte hain.</p>
+
+      <div class="contact-item">
+        <b>Direct Email</b>
+        <a href="mailto:contact@ranbirkumar.com">contact@ranbirkumar.com</a>
+      </div>
+
+      <div class="contact-item">
+        <b>Location</b>
+        <span>Jharkhand, India</span>
+      </div>
+
+      <div class="contact-item">
+        <b>Official Channels & Social Media</b>
+        <div id="contactSocialPills" class="social-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="socialBar" class="social-strip"></div>
+
+  <footer>
+    <b>Seekho, banao, aage badho.</b>
+    <div class="footer-links">
+      <a href="../about/">About</a>
+      <a href="../privacy-policy/">Privacy Policy</a>
+      <a href="../disclaimer/">Disclaimer</a>
+      <a href="../terms/">Terms of Use</a>
+      <a href="./">Contact</a>
+    </div>
+    <div>© <span id="y"></span> Ranbir Kumar • All Rights Reserved</div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const ICONS = {
+      youtube: '<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+      telegram: '<svg viewBox="0 0 24 24"><path d="M11.9 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0h-.1zm5.9 8.2-2 9.4c-.1.7-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.7.3l.2-3 5.5-5c.2-.2 0-.3-.4-.1l-6.8 4.3-2.9-.9c-.6-.2-.6-.6.1-.9l11.4-4.4c.5-.2 1 .1.8.9z"/></svg>',
+      instagram: '<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4a3.9 3.9 0 0 1-1.4-.9c-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1M12 0C8.7 0 8.3 0 7 .1 5.7.1 4.8.3 4 .6c-.8.3-1.5.7-2.2 1.4C1.2 2.7.8 3.4.5 4.2.2 5 .1 5.9 0 7.2 0 8.4 0 8.8 0 12s0 3.6.1 4.8c.1 1.3.2 2.2.5 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .5 1.2.1 1.6.1 4.8.1s3.6 0 4.8-.1c1.3-.1 2.2-.2 3-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.5-3 .1-1.2.1-1.6.1-4.8s0-3.6-.1-4.8c-.1-1.3-.2-2.2-.5-3-.3-.8-.7-1.5-1.4-2.2A5.9 5.9 0 0 0 20 .6c-.8-.3-1.7-.5-3-.5C15.6 0 15.2 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>',
+      x: '<svg viewBox="0 0 24 24"><path d="M18.2 2.2h3.3l-7.2 8.2 8.5 11.3h-6.6l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.2 2.2H8l4.7 6.2 5.5-6.2zm-1.2 17.5h1.8L7.1 4.1H5.2l11.8 15.6z"/></svg>',
+      default: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>'
+    };
+    fetch('../files/social-links.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).then(list => {
+      document.getElementById('socialBar').innerHTML = list.map(s => `<a href="${s.url}" target="_blank" rel="noopener" title="${s.name}">${ICONS[s.name.toLowerCase().trim()] || ICONS.default}</a>`).join('');
+      document.getElementById('contactSocialPills').innerHTML = list.map(s => `<a class="social-pill" href="${s.url}" target="_blank" rel="noopener">${s.name} ↗</a>`).join('');
+    }).catch(() => {});
+  </script>
+</body>
+</html>
