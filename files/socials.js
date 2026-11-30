@@ -18,19 +18,23 @@
   const scriptSrc = document.currentScript ? document.currentScript.src : '';
   const baseUrl = scriptSrc.substring(0, scriptSrc.lastIndexOf('/') + 1);
 
-  fetch(baseUrl + 'social-links.json?t=' + Date.now())
+  fetch(baseUrl + 'social-links.json?v=' + Date.now(), { cache: 'no-store' })
     .then(r => r.ok ? r.json() : [])
     .then(list => {
-      if (bar) {
-        bar.innerHTML = list.map(s => {
-          const key = s.name.toLowerCase().trim();
-          const icon = ICONS[key] || ICONS.default;
-          return `<a href="${s.url}" target="_blank" rel="noopener" title="${s.name}" aria-label="${s.name}">${icon}</a>`;
-        }).join('');
-      }
-      if (pills) {
-        pills.innerHTML = list.map(s => `<a class="social-pill" href="${s.url}" target="_blank" rel="noopener">${s.name} ↗</a>`).join('');
-      }
+      const render = () => {
+        if (bar) {
+          bar.innerHTML = list.map(s => {
+            const key = s.name.toLowerCase().trim();
+            const icon = ICONS[key] || ICONS.default;
+            return `<a href="${s.url}" target="_blank" rel="noopener" title="${s.name}" aria-label="${s.name}">${icon}</a>`;
+          }).join('');
+        }
+        if (pills) {
+          pills.innerHTML = list.map(s => `<a class="social-pill" href="${s.url}" target="_blank" rel="noopener">${s.name} ↗</a>`).join('');
+        }
+      };
+      render();
+      setTimeout(render, 350);
     })
     .catch(() => {});
 })();
